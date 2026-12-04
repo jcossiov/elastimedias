@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arquitectura Tecnológica Integral — Elastimedias — Vortex Labs S.A.S.</title>
+<style>
+:root{--primary:#FF6600;--primary-dark:#D95300;--primary-light:#FFF4ED;--secondary:#0F172A;--text:#334155;--border:#E2E8F0;--bg-card:#FFF;--green:#0E7C3E;--green-bg:#ECFDF5;--blue:#1D4ED8;--blue-bg:#EFF6FF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;color:var(--text);background:#F8FAFC;line-height:1.6;padding:30px 15px}
+.document-container{max-width:960px;margin:0 auto;background:var(--bg-card);padding:50px 60px;border-radius:12px;box-shadow:0 10px 25px -5px rgba(0,0,0,.05);border:1px solid var(--border)}
+.header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--primary);padding-bottom:24px;margin-bottom:28px}
+.brand-title{font-size:34px;font-weight:900;letter-spacing:-1px;color:#000;text-transform:uppercase}
+.brand-title span{color:var(--primary);transform:skewX(-6deg);display:inline-block}
+.brand-sub{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#64748B;margin-top:2px}
+.doc-meta{text-align:right;font-size:12px;color:#64748B}
+.doc-meta strong{color:var(--secondary);font-size:13px}
+.contract-title-area{text-align:center;margin-bottom:28px}
+.contract-title-area h1{font-size:22px;text-transform:uppercase;letter-spacing:.4px;color:var(--secondary);margin-bottom:6px}
+.contract-title-area h2{font-size:14px;font-weight:600;color:#475569;margin-bottom:10px}
+.contract-num{display:inline-block;background:var(--primary-light);color:var(--primary-dark);font-weight:700;padding:4px 14px;border-radius:999px;font-size:13px;border:1px solid rgba(255,102,0,.25)}
+.section{margin-bottom:28px}
+.section-header{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.section-num{color:var(--primary);font-weight:800;font-size:14px;text-transform:uppercase}
+.section-title{color:var(--secondary);font-weight:700;font-size:15px;text-transform:uppercase}
+.layer-card{background:#FFF;border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:6px;padding:16px 20px;margin-bottom:14px}
+.layer-card.future{border-left-color:var(--secondary)}
+.layer-card h3{font-size:14px;color:var(--secondary);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}
+.layer-card p,.layer-card ul{font-size:13.5px}
+.layer-card ul{padding-left:20px;margin-top:6px}
+.layer-card ul li{margin-bottom:4px}
+.badge{display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;padding:2px 10px;border-radius:999px}
+.badge-f1{background:#DCFCE7;color:#166534;border:1px solid #86EFAC}
+.badge-f2{background:#FFEDD5;color:#9A3412;border:1px solid #FDBA74}
+.badge-f3{background:var(--blue-bg);color:var(--blue);border:1px solid #BFDBFE}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:14px 0}
+.mini-card{background:#F8FAFC;border:1px solid var(--border);border-radius:8px;padding:14px;font-size:13px}
+.mini-card h4{color:var(--secondary);font-size:13px;margin-bottom:6px;text-transform:uppercase}
+.highlight-box{background:#FFF7ED;border-left:4px solid var(--primary);padding:14px 18px;border-radius:4px;margin:14px 0;font-size:13.5px;color:#9A3412}
+.green-box{background:var(--green-bg);border-left:4px solid var(--green);padding:14px 18px;border-radius:4px;margin:14px 0;font-size:13.5px;color:#065F46}
+.table-container{margin:15px 0;border-radius:8px;overflow:hidden;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
+th{background:#F1F5F9;color:var(--secondary);padding:10px 14px;font-weight:700;text-transform:uppercase;font-size:11.5px;border-bottom:1px solid var(--border)}
+td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.arch-diagram{background:#0F172A;color:#E2E8F0;padding:18px 20px;border-radius:8px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:12px;line-height:1.5;overflow-x:auto;margin:14px 0}
+.actions-bar{text-align:center;margin-top:30px}
+.btn-print{background:var(--primary);color:#fff;border:none;padding:11px 26px;font-size:14px;font-weight:700;border-radius:6px;cursor:pointer;box-shadow:0 4px 6px -1px rgba(255,102,0,.3)}
+.btn-print:hover{background:var(--primary-dark)}
+.footer-note{font-size:12px;color:#64748B;text-align:center;margin-top:22px;border-top:1px solid var(--border);padding-top:14px}
+@media print{body{background:#fff;padding:0}.document-container{box-shadow:none;border:none;padding:18px 28px;max-width:100%}.actions-bar{display:none}.page-break{page-break-before:always}}
+@media(max-width:750px){.document-container{padding:28px 20px}.grid-2,.grid-3{grid-template-columns:1fr}.header{flex-direction:column;gap:12px;text-align:center}.doc-meta{text-align:center}}
+</style>
+</head>
+<body>
+<div class="document-container">
+
+<header class="header">
+<div><div class="brand-title">VRT<span>X</span></div><div class="brand-sub">Vortex Labs S.A.S.</div></div>
+<div class="doc-meta">
+<p><strong>NIT:</strong> 902.104.421-7 &middot; Régimen Simple de Tributación</p>
+<p>Medellín, Antioquia, Colombia</p>
+<p>vortex.labs.co@gmail.com &middot; +57 314 833 7732</p>
+</div>
+</header>
+
+<div class="contract-title-area">
+<h1>Arquitectura Tecnológica &amp; Hoja de Ruta Evolutiva</h1>
+<h2>Ecosistema Digital Integral para Elastimedias Ltda. (elastimedias.com)</h2>
+<span class="contract-num">ARQUITECTURA MAESTRA &middot; VRTX-2026-ELASTI-ARCH</span>
+</div>
+
+<div class="section">
+<div class="section-header"><span class="section-num">1.</span><span class="section-title">Diagnóstico de Situación Actual &amp; Principio de Diseño</span></div>
+<p style="font-size:13.5px;margin-bottom:10px;">Durante la sesión de levantamiento técnico del 18 de noviembre de 2026 con <strong>Elastimedias Ltda.</strong> (Medellín, +23 años de trayectoria), se identificó una desconexión crítica entre sus dos activos actuales:</p>
+<div class="grid-2">
+<div class="mini-card">
+<h4>Web Actual (WordPress en elastimedias.com)</h4>
+<ul>
+<li>Basada en plantillas pesadas (WP), sin pasarela de pagos ni botón de pago integrado.</li>
+<li>No está conectada con ningún flujo de pedidos, WhatsApp ni operación interna.</li>
+<li>Limitada para conversión de campañas B2C (pacientes particulares y docentes).</li>
+</ul>
+</div>
+<div class="mini-card">
+<h4>Aplicativo Interno en Pruebas (AppFlify / FlutterFlow)</h4>
+<ul>
+<li>Desconectado de la web pública y de WhatsApp Business.</li>
+<li>Fallas de seguridad (Content Security Policy / warnings y bloqueos), falta de persistencia confiable (pérdida de estado de caja al reiniciar) y riesgo frente a la <strong>Ley 1581 de 2012</strong> (datos sensibles de pacientes).</li>
+</ul>
+</div>
+</div>
+<div class="green-box">
+<strong>Decisión Arquitectónica Clave:</strong> Unificar todo bajo el dominio <code>elastimedias.com</code> (alojado en el hosting GoDaddy actual) mediante una <strong>arquitectura por capas desacoplada</strong>. En la <strong>Fase 1</strong> se construye la nueva Landing Page, el Botón de Pago Bold y el núcleo interno base (<em>"El Coco"</em>), dejando listas las interfaces de datos para conectar en fases siguientes el SaaS de Producción/Medidas, el Agente IA de WhatsApp y la Facturación Electrónica con RIPS sin rehacer la plataforma.
+</div>
+</div>
+
+<div class="section">
+<div class="section-header"><span class="section-num">2.</span><span class="section-title">Diagrama de Arquitectura por Capas</span></div>
+<div class="arch-diagram">
++-----------------------------------------------------------------------------------+
+|                        CAPA 1: CAPTACIÓN &amp; EXPERIENCIA (FRONTEND)                 |
+|  [Meta Ads / TikTok / LinkedIn / Google] --&gt; [Nueva Web elastimedias.com]         |
+|   - Catálogo: Línea Personalizada (Medida) + Línea Genérica (Talla/Volumen)       |
+|   - Formularios rápidos + Links directos a WhatsApp + Checkout Bold               |
++-----------------------------------------+-----------------------------------------+
+                                          | HTTPS / API REST Segura (Tokens + CSP)
++-----------------------------------------v-----------------------------------------+
+|                   CAPA 2: NÚCLEO "EL COCO" &amp; SEGURIDAD (BACKEND)                  |
+|  [API Gateway / Auth por Roles (Admin, Recepción, Producción, Agente IA)]         |
+|  - Gestión de Catálogo Autogestionable (fotos, precios, lanzamientos)             |
+|  - Pasarela de Pagos: Bold API (Webhooks de confirmación en tiempo real)          |
+|  - Cumplimiento Ley 1581/2012: Cifrado en tránsito/reposo + Control de acceso     |
++--------+-------------------------+-------------------------+----------------------+
+         |                         |                         |
++--------v--------+       +--------v--------+       +--------v---------------------+
+| CAPA 3: DATOS   |       | CAPA 4: AGENTE  |       | CAPA 5: OPERACIÓN &amp; SALUD    |
+| (Árbol Separado)|       | IA WHATSAPP     |       | (SaaS + Facturación)         |
+| - db_clientes   |       | - Servidor VRTX |       | - Citas (Consultorio/Dom/Vid)|
+| - db_medidas    |       | - Árbol estricto|       | - Tablero Producción (5-8d)  |
+| - db_pedidos    |       | - Agenda citas  |       | - Cotización 2 clics         |
+| - db_pagos      |       | - Links Bold    |       | - Factura Electrónica + RIPS |
+| - db_produccion |       | - Alertas estado|       |   (Validación MinSalud)      |
++-----------------+       +-----------------+       +------------------------------+
+</div>
+</div>
+
+<div class="section">
+<div class="section-header"><span class="section-num">3.</span><span class="section-title">Modelo de Datos (Árbol Separado para Cero Alucinaciones)</span></div>
+<p style="font-size:13.5px;margin-bottom:10px;">Para evitar el error común de mezclar toda la operación en una sola tabla —lo que impide automatizar y hace que los agentes de IA inventen datos—, la base de datos se diseña desde el día 1 en <strong>5 entidades independientes relacionadas por ID único</strong>:</p>
+<div class="grid-3">
+<div class="mini-card">
+<h4>1. Clientes &amp; Segmento</h4>
+<p>Cédula/NIT, nombre, teléfono, dirección, tipo (Particular, FOMAG/Magisterio, UdeA, Compensar), consentimiento Ley 1581.</p>
+</div>
+<div class="mini-card">
+<h4>2. Medidas Clínicas</h4>
+<p>Historial antropométrico por paciente (rodilla, muslo, cintura, cadera), modalidad (Consultorio Ed. Comedal, Domicilio, Videollamada), fórmula médica.</p>
+</div>
+<div class="mini-card">
+<h4>3. Pedidos &amp; Pagos (Fase 1)</h4>
+<p>Línea (A medida vs. Genérica), SKU, valor, estado de pago vía Webhook Bold (Pendiente, Aprobado, Rechazado), link de pago.</p>
+</div>
+</div>
+<div class="grid-2">
+<div class="mini-card">
+<h4>4. Producción &amp; Trazabilidad</h4>
+<p>Orden de confección (5 a 8 días hábiles), operario asignado, estado (En toma de medidas → En corte/confección → Control de calidad → Listo para entrega/despacho).</p>
+</div>
+<div class="mini-card">
+<h4>5. Facturación &amp; RIPS</h4>
+<p>Cotizaciones convertibles en 1 clic a factura electrónica, generación de archivos RIPS validados para sector salud / EPS / particulares.</p>
+</div>
+</div>
+</div>
+
+<div class="section page-break">
+<div class="section-header"><span class="section-num">4.</span><span class="section-title">Detalle de Fases de Integración</span></div>
+
+<div class="layer-card">
+<h3><span>Fase 1 — Lanzamiento Comercial, Pagos &amp; Base "El Coco"</span> <span class="badge badge-f1">En Ejecución Inmediata</span></h3>
+<p>Objetivo: Salir al mercado rápidamente con campañas B2C (particulares y docentes) generando confianza y capturando pagos automáticos.</p>
+<ul>
+<li><strong>Nueva Web (elastimedias.com):</strong> Reemplaza WordPress en el hosting GoDaddy actual. Diseño moderno, rápido, responsive, con catálogo separado (línea personalizada de alto margen y línea comercial por talla).</li>
+<li><strong>Panel Admin Autogestionable:</strong> Subida de fotos, banners de lanzamiento, edición de productos y precios sin depender de terceros.</li>
+<li><strong>Pasarela Bold API:</strong> Botón de pago en catálogo + generador de links de pago para enviar por WhatsApp. Sin costo fijo mensual (comisión aprox. 2.9% por transacción exitosa).</li>
+<li><strong>Base "El Coco":</strong> Registro persistente de pedidos, clientes y pagos recibidos, preparado para recibir los módulos futuros.</li>
+<li><strong>Producción Audiovisual:</strong> 8 videos estratégicos (educativos, testimoniales, recorrido instalaciones/confección, moda/prevención) + sesión fotográfica con modelo.</li>
+</ul>
+</div>
+
+<div class="layer-card future">
+<h3><span>Fase 2 — SaaS Operativo (Reemplazo Seguro de AppFlify)</span> <span class="badge badge-f2">Escalamiento Operativo</span></h3>
+<p>Objetivo: Centralizar recepción, toma de medidas y taller de confección en un único sistema seguro bajo el mismo dominio.</p>
+<ul>
+<li><strong>Módulo de Citas:</strong> Agendamiento de toma de medidas (consultorio, domicilio o videollamada) con calendario integrado.</li>
+<li><strong>Tablero de Producción:</strong> Flujo visual de 5 a 8 días hábiles por prenda, control de caja persistente (sin pérdida de datos al cerrar sesión) y roles (Gerencia/Doña Nora, Recepción, Confección).</li>
+<li><strong>Seguridad Blindada:</strong> Eliminación definitiva de brechas CSP/cookies, logs de auditoría y respaldos automáticos.</li>
+</ul>
+</div>
+
+<div class="layer-card future">
+<h3><span>Fase 3 — Agente IA en WhatsApp &amp; Automatización</span> <span class="badge badge-f3">Escalamiento Comercial</span></h3>
+<p>Objetivo: Atender en menos de 30–60 segundos el tráfico masivo de pauta 24/7 sin perder leads ni saturar al equipo humano.</p>
+<ul>
+<li><strong>Agente con Árbol de Decisión Estricto:</strong> Consulta las tablas de Clientes, Medidas y Producción (no improvisa respuestas). Responde dudas médicas/preventivas básicas, guía por talla o agenda cita de medidas.</li>
+<li><strong>Cierre y Seguimiento Automático:</strong> Envía link de pago Bold directo en el chat y notifica proactivamente al paciente cuando su prenda pasa a confección o está lista para entrega.</li>
+</ul>
+</div>
+
+<div class="layer-card future">
+<h3><span>Fase 4 — Cotizaciones Rápidas &amp; Facturación Electrónica con RIPS</span> <span class="badge badge-f3">Consolidación B2B &amp; Salud</span></h3>
+<p>Objetivo: Agilizar ventas corporativas (EPS, cajas de compensación como Compensar, universidades) y cumplir normativa de salud.</p>
+<ul>
+<li><strong>Cotizador en 2 Clics:</strong> Generación con nomenclatura oficial de Elastimedias y conversión directa a factura.</li>
+<li><strong>Facturación + RIPS:</strong> Emisión y validación automatizada de RIPS ante el Ministerio de Salud sin validación manual repetitiva.</li>
+</ul>
+</div>
+</div>
+
+<div class="section">
+<div class="section-header"><span class="section-num">5.</span><span class="section-title">Resumen Comparativo de Evolución</span></div>
+<div class="table-container">
+<table>
+<thead>
+<tr><th>Capacidad</th><th>Estado Actual</th><th>Con Fase 1</th><th>Implementación Completa</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Sitio Web</strong></td><td>WordPress lento, sin pagos</td><td>Web nueva rápida en GoDaddy + Admin</td><td>Web integrada en tiempo real al SaaS</td></tr>
+<tr><td><strong>Pagos Online</strong></td><td>Inexistente / manual</td><td>Bold API (botón + links de pago)</td><td>Bold + conciliación automática en caja</td></tr>
+<tr><td><strong>Operación Interna</strong></td><td>AppFlify con fallos de persistencia</td><td>"El Coco" (registro pedidos/pagos)</td><td>SaaS completo (citas, medidas, taller, roles)</td></tr>
+<tr><td><strong>Atención WhatsApp</strong></td><td>Manual (se pierden leads en pauta)</td><td>Manual apoyado con links Bold</td><td>Agente IA 24/7 + notificaciones automáticas</td></tr>
+<tr><td><strong>Facturación Salud</strong></td><td>Validación manual de RIPS</td><td>Registro base de ventas</td><td>Cotización 2 clics + Factura + RIPS MinSalud</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="actions-bar">
+<button class="btn-print" onclick="window.print()">🖨️ Imprimir / Guardar en PDF</button>
+</div>
+<p class="footer-note">Vortex Labs S.A.S. &middot; NIT 902.104.421-7 &middot; Arquitectura Evolutiva Elastimedias Ltda. &middot; Documento Técnico de Referencia</p>
+</div>
+</body>
+</html>
+

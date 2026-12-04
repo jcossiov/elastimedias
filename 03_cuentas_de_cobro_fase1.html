@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuentas de Cobro Fase 1 — Elastimedias — Vortex Labs S.A.S.</title>
+<style>
+:root{--primary:#FF6600;--primary-dark:#D95300;--primary-light:#FFF4ED;--secondary:#0F172A;--text:#334155;--border:#E2E8F0;--bg-card:#FFF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;color:var(--text);background:#F8FAFC;line-height:1.6;padding:30px 15px}
+.document-container{max-width:860px;margin:0 auto 30px auto;background:var(--bg-card);padding:45px 55px;border-radius:12px;box-shadow:0 10px 25px -5px rgba(0,0,0,.05);border:1px solid var(--border)}
+.header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--primary);padding-bottom:20px;margin-bottom:24px}
+.brand-title{font-size:32px;font-weight:900;letter-spacing:-1px;color:#000;text-transform:uppercase}
+.brand-title span{color:var(--primary);transform:skewX(-6deg);display:inline-block}
+.brand-sub{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#64748B;margin-top:2px}
+.doc-meta{text-align:right;font-size:12px;color:#64748B}
+.doc-meta strong{color:var(--secondary);font-size:13px}
+.cc-header{text-align:center;margin-bottom:24px}
+.cc-header h1{font-size:20px;text-transform:uppercase;color:var(--secondary);letter-spacing:.5px}
+.cc-num{display:inline-block;background:var(--primary-light);color:var(--primary-dark);font-weight:800;padding:4px 16px;border-radius:999px;font-size:13px;border:1px solid rgba(255,102,0,.25);margin-top:6px}
+.info-box{background:#FAFAFA;border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:6px;padding:16px 20px;margin-bottom:20px;font-size:13.5px}
+.info-box p{margin-bottom:4px}
+.amount-banner{background:var(--secondary);color:#fff;border-radius:8px;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;margin:20px 0}
+.amount-banner .label{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#CBD5E1}
+.amount-banner .value{font-size:26px;font-weight:900;color:#FF6600}
+.table-container{margin:15px 0;border-radius:8px;overflow:hidden;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
+th{background:#F1F5F9;color:var(--secondary);padding:10px 14px;font-weight:700;text-transform:uppercase;font-size:11.5px;border-bottom:1px solid var(--border)}
+td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.total-row{background:var(--primary-light);font-weight:700;color:var(--secondary)}
+.bank-box{background:#FFF7ED;border:1px solid #FDBA74;border-radius:8px;padding:14px 18px;margin:18px 0;font-size:13px;color:#9A3412}
+.bank-box h4{color:#7C2D12;margin-bottom:6px;text-transform:uppercase;font-size:12.5px}
+.sig-block{margin-top:36px;border-top:1.5px solid #64748B;width:320px;padding-top:10px;font-size:13px}
+.sig-name{font-weight:700;color:var(--secondary);font-size:14px}
+.actions-bar{text-align:center;margin:20px 0 40px 0}
+.btn-print{background:var(--primary);color:#fff;border:none;padding:11px 26px;font-size:14px;font-weight:700;border-radius:6px;cursor:pointer;box-shadow:0 4px 6px -1px rgba(255,102,0,.3)}
+.btn-print:hover{background:var(--primary-dark)}
+.footer-note{font-size:11.5px;color:#64748B;text-align:center;margin-top:20px;border-top:1px solid var(--border);padding-top:10px}
+@media print{body{background:#fff;padding:0}.document-container{box-shadow:none;border:none;padding:18px 28px;max-width:100%;margin:0}.actions-bar{display:none}.page-break{page-break-before:always}}
+@media(max-width:700px){.document-container{padding:26px 20px}.header,.amount-banner{flex-direction:column;gap:10px;text-align:center}.doc-meta{text-align:center}}
+</style>
+</head>
+<body>
+
+<div class="actions-bar">
+<button class="btn-print" onclick="window.print()">🖨️ Imprimir / Guardar las 3 Cuentas de Cobro en PDF</button>
+</div>
+
+<!-- CUENTA DE COBRO 1: ANTICIPO 50% -->
+<div class="document-container">
+<header class="header">
+<div><div class="brand-title">VRT<span>X</span></div><div class="brand-sub">Vortex Labs S.A.S.</div></div>
+<div class="doc-meta">
+<p><strong>NIT:</strong> 902.104.421-7 &middot; Régimen Simple de Tributación</p>
+<p>Medellín, Antioquia &middot; vortex.labs.co@gmail.com</p>
+<p>+57 314 833 7732</p>
+</div>
+</header>
+
+<div class="cc-header">
+<h1>Cuenta de Cobro</h1>
+<span class="cc-num">CUENTA DE COBRO N.&deg; CC-2026-ELASTI-01 &mdash; ANTICIPO (50%)</span>
+<p style="font-size:12.5px;color:#64748B;margin-top:6px;">Medellín, 19 de noviembre de 2026</p>
+</div>
+
+<div class="info-box">
+<p><strong>DEBE A:</strong> VORTEX LABS S.A.S. &mdash; NIT 902.104.421-7 (Representante Legal: Jesús David Cossio Vergara, C.C. 1.310.376.699)</p>
+<p><strong>EL CLIENTE:</strong> ELASTIMEDIAS LTDA. &mdash; NIT 811.038.294</p>
+<p><strong>DIRECCIÓN:</strong> Edificio Comedal, Cra. 46 # 54-14, Consultorio 1501, Medellín</p>
+<p><strong>CONTRATO DE REFERENCIA:</strong> VRTX-2026-ELASTI-01 (Fase 1)</p>
+</div>
+
+<div class="amount-banner">
+<div>
+<div class="label">Valor a Pagar (Anticipo 50%)</div>
+<div style="font-size:13px;color:#E2E8F0;">UN MILLÓN DOSCIENTOS SETENTA Y CINCO MIL PESOS M/CTE</div>
+</div>
+<div class="value">$1.275.000 COP</div>
+</div>
+
+<div class="table-container">
+<table>
+<thead><tr><th>Descripción del Concepto</th><th style="text-align:right">Valor Base</th><th style="text-align:right">Porcentaje</th><th style="text-align:right">Total a Cobrar</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>Anticipo Fase 1 — Contrato VRTX-2026-ELASTI-01:</strong><br>Inicio de desarrollo de plataforma web (<code>elastimedias.com</code> en GoDaddy), integración pasarela Bold API, módulo base ("El Coco") y planificación/reserva de producción audiovisual (8 videos + sesión fotográfica con modelo).</td>
+<td style="text-align:right">$2.550.000</td>
+<td style="text-align:right">50%</td>
+<td style="text-align:right"><strong>$1.275.000</strong></td>
+</tr>
+<tr class="total-row"><td colspan="3"><strong>TOTAL CUENTA DE COBRO N.&deg; 01</strong></td><td style="text-align:right"><strong>$1.275.000 COP</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="bank-box">
+<h4>Datos para Transferencia Bancaria</h4>
+<p><strong>Titular:</strong> VORTEX LABS S.A.S. / Jesús David Cossio Vergara &middot; <strong>NIT / C.C.:</strong> [Completar]</p>
+<p><strong>Banco:</strong> [Completar Banco, ej. Bancolombia] &middot; <strong>Tipo de Cuenta:</strong> [Ahorros / Corriente] &middot; <strong>Número:</strong> [Completar Cuenta]</p>
+<p><em>Por favor enviar comprobante de pago al correo vortex.labs.co@gmail.com o al WhatsApp +57 314 833 7732.</em></p>
+</div>
+
+<div class="sig-block">
+<div style="height:40px"></div>
+<p class="sig-name">JESÚS DAVID COSSIO VERGARA</p>
+<p>C.C. 1.310.376.699 &middot; Representante Legal</p>
+<p>VORTEX LABS S.A.S. &middot; NIT 902.104.421-7</p>
+</div>
+<p class="footer-note">Documento equivalente a cuenta de cobro &middot; VORTEX LABS S.A.S. &middot; Régimen Simple de Tributación</p>
+</div>
+
+<!-- CUENTA DE COBRO 2: PARCIAL SEMANA 1 (25%) -->
+<div class="document-container page-break">
+<header class="header">
+<div><div class="brand-title">VRT<span>X</span></div><div class="brand-sub">Vortex Labs S.A.S.</div></div>
+<div class="doc-meta">
+<p><strong>NIT:</strong> 902.104.421-7 &middot; Régimen Simple de Tributación</p>
+<p>Medellín, Antioquia &middot; vortex.labs.co@gmail.com</p>
+<p>+57 314 833 7732</p>
+</div>
+</header>
+
+<div class="cc-header">
+<h1>Cuenta de Cobro</h1>
+<span class="cc-num">CUENTA DE COBRO N.&deg; CC-2026-ELASTI-02 &mdash; PARCIAL SEMANA 1 (25%)</span>
+<p style="font-size:12.5px;color:#64748B;margin-top:6px;">Medellín, ___ de _______________ de 2026</p>
+</div>
+
+<div class="info-box">
+<p><strong>DEBE A:</strong> VORTEX LABS S.A.S. &mdash; NIT 902.104.421-7 (Representante Legal: Jesús David Cossio Vergara, C.C. 1.310.376.699)</p>
+<p><strong>EL CLIENTE:</strong> ELASTIMEDIAS LTDA. &mdash; NIT 811.038.294</p>
+<p><strong>DIRECCIÓN:</strong> Edificio Comedal, Cra. 46 # 54-14, Consultorio 1501, Medellín</p>
+<p><strong>CONTRATO DE REFERENCIA:</strong> VRTX-2026-ELASTI-01 (Fase 1)</p>
+</div>
+
+<div class="amount-banner">
+<div>
+<div class="label">Valor a Pagar (Parcial Semana 1 — 25%)</div>
+<div style="font-size:13px;color:#E2E8F0;">SEISCIENTOS TREINTA Y SIETE MIL QUINIENTOS PESOS M/CTE</div>
+</div>
+<div class="value">$637.500 COP</div>
+</div>
+
+<div class="table-container">
+<table>
+<thead><tr><th>Descripción del Concepto</th><th style="text-align:right">Valor Base</th><th style="text-align:right">Porcentaje</th><th style="text-align:right">Total a Cobrar</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>Segundo Pago (Parcial Semana 1) — Contrato VRTX-2026-ELASTI-01:</strong><br>Avance semanal en construcción de plataforma web (<code>elastimedias.com</code>), configuración de catálogo/base operativa ("El Coco") y ejecución de jornada de grabación audiovisual y fotografía.</td>
+<td style="text-align:right">$2.550.000</td>
+<td style="text-align:right">25%</td>
+<td style="text-align:right"><strong>$637.500</strong></td>
+</tr>
+<tr class="total-row"><td colspan="3"><strong>TOTAL CUENTA DE COBRO N.&deg; 02</strong></td><td style="text-align:right"><strong>$637.500 COP</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="bank-box">
+<h4>Datos para Transferencia Bancaria</h4>
+<p><strong>Titular:</strong> VORTEX LABS S.A.S. / Jesús David Cossio Vergara &middot; <strong>NIT / C.C.:</strong> [Completar]</p>
+<p><strong>Banco:</strong> [Completar Banco, ej. Bancolombia] &middot; <strong>Tipo de Cuenta:</strong> [Ahorros / Corriente] &middot; <strong>Número:</strong> [Completar Cuenta]</p>
+<p><em>Por favor enviar comprobante de pago al correo vortex.labs.co@gmail.com o al WhatsApp +57 314 833 7732.</em></p>
+</div>
+
+<div class="sig-block">
+<div style="height:40px"></div>
+<p class="sig-name">JESÚS DAVID COSSIO VERGARA</p>
+<p>C.C. 1.310.376.699 &middot; Representante Legal</p>
+<p>VORTEX LABS S.A.S. &middot; NIT 902.104.421-7</p>
+</div>
+<p class="footer-note">Documento equivalente a cuenta de cobro &middot; VORTEX LABS S.A.S. &middot; Régimen Simple de Tributación</p>
+</div>
+
+<!-- CUENTA DE COBRO 3: PARCIAL FINAL SEMANA 2 (25%) -->
+<div class="document-container page-break">
+<header class="header">
+<div><div class="brand-title">VRT<span>X</span></div><div class="brand-sub">Vortex Labs S.A.S.</div></div>
+<div class="doc-meta">
+<p><strong>NIT:</strong> 902.104.421-7 &middot; Régimen Simple de Tributación</p>
+<p>Medellín, Antioquia &middot; vortex.labs.co@gmail.com</p>
+<p>+57 314 833 7732</p>
+</div>
+</header>
+
+<div class="cc-header">
+<h1>Cuenta de Cobro</h1>
+<span class="cc-num">CUENTA DE COBRO N.&deg; CC-2026-ELASTI-03 &mdash; SALDO FINAL ENTREGA (25%)</span>
+<p style="font-size:12.5px;color:#64748B;margin-top:6px;">Medellín, ___ de _______________ de 2026</p>
+</div>
+
+<div class="info-box">
+<p><strong>DEBE A:</strong> VORTEX LABS S.A.S. &mdash; NIT 902.104.421-7 (Representante Legal: Jesús David Cossio Vergara, C.C. 1.310.376.699)</p>
+<p><strong>EL CLIENTE:</strong> ELASTIMEDIAS LTDA. &mdash; NIT 811.038.294</p>
+<p><strong>DIRECCIÓN:</strong> Edificio Comedal, Cra. 46 # 54-14, Consultorio 1501, Medellín</p>
+<p><strong>CONTRATO DE REFERENCIA:</strong> VRTX-2026-ELASTI-01 (Fase 1)</p>
+</div>
+
+<div class="amount-banner">
+<div>
+<div class="label">Valor a Pagar (Saldo Final — 25%)</div>
+<div style="font-size:13px;color:#E2E8F0;">SEISCIENTOS TREINTA Y SIETE MIL QUINIENTOS PESOS M/CTE</div>
+</div>
+<div class="value">$637.500 COP</div>
+</div>
+
+<div class="table-container">
+<table>
+<thead><tr><th>Descripción del Concepto</th><th style="text-align:right">Valor Base</th><th style="text-align:right">Porcentaje</th><th style="text-align:right">Total a Cobrar</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>Pago Final (Saldo 25%) — Contrato VRTX-2026-ELASTI-01:</strong><br>Entrega final y puesta en producción de la plataforma web <code>elastimedias.com</code> en GoDaddy con pasarela Bold API, módulo base ("El Coco") y entrega de los 8 videos editados + fotografías de marca.</td>
+<td style="text-align:right">$2.550.000</td>
+<td style="text-align:right">25%</td>
+<td style="text-align:right"><strong>$637.500</strong></td>
+</tr>
+<tr class="total-row"><td colspan="3"><strong>TOTAL CUENTA DE COBRO N.&deg; 03</strong></td><td style="text-align:right"><strong>$637.500 COP</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="bank-box">
+<h4>Datos para Transferencia Bancaria</h4>
+<p><strong>Titular:</strong> VORTEX LABS S.A.S. / Jesús David Cossio Vergara &middot; <strong>NIT / C.C.:</strong> [Completar]</p>
+<p><strong>Banco:</strong> [Completar Banco, ej. Bancolombia] &middot; <strong>Tipo de Cuenta:</strong> [Ahorros / Corriente] &middot; <strong>Número:</strong> [Completar Cuenta]</p>
+<p><em>Por favor enviar comprobante de pago al correo vortex.labs.co@gmail.com o al WhatsApp +57 314 833 7732.</em></p>
+</div>
+
+<div class="sig-block">
+<div style="height:40px"></div>
+<p class="sig-name">JESÚS DAVID COSSIO VERGARA</p>
+<p>C.C. 1.310.376.699 &middot; Representante Legal</p>
+<p>VORTEX LABS S.A.S. &middot; NIT 902.104.421-7</p>
+</div>
+<p class="footer-note">Documento equivalente a cuenta de cobro &middot; VORTEX LABS S.A.S. &middot; Régimen Simple de Tributación</p>
+</div>
+
+</body>
+</html>
+

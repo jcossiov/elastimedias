@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta Implementación Completa — Elastimedias — VRTX-2026-ELASTI-FULL</title>
+<style>
+:root{--primary:#FF6600;--primary-dark:#D95300;--primary-light:#FFF4ED;--secondary:#0F172A;--text:#334155;--border:#E2E8F0;--bg-card:#FFF;--green:#0E7C3E;--green-bg:#ECFDF5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;color:var(--text);background:#F8FAFC;line-height:1.6;padding:30px 15px}
+.document-container{max-width:920px;margin:0 auto;background:var(--bg-card);padding:50px 60px;border-radius:12px;box-shadow:0 10px 25px -5px rgba(0,0,0,.05);border:1px solid var(--border)}
+.header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--primary);padding-bottom:24px;margin-bottom:28px}
+.brand-title{font-size:34px;font-weight:900;letter-spacing:-1px;color:#000;text-transform:uppercase}
+.brand-title span{color:var(--primary);transform:skewX(-6deg);display:inline-block}
+.brand-sub{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#64748B;margin-top:2px}
+.doc-meta{text-align:right;font-size:12px;color:#64748B}
+.doc-meta strong{color:var(--secondary);font-size:13px}
+.contract-title-area{text-align:center;margin-bottom:26px}
+.contract-title-area h1{font-size:21px;text-transform:uppercase;letter-spacing:.4px;color:var(--secondary);margin-bottom:6px}
+.contract-title-area h2{font-size:14px;font-weight:600;color:#475569;margin-bottom:10px}
+.contract-num{display:inline-block;background:var(--primary-light);color:var(--primary-dark);font-weight:700;padding:4px 14px;border-radius:999px;font-size:13px;border:1px solid rgba(255,102,0,.25)}
+.validity{font-size:12px;color:#64748B;margin-top:8px}
+.parties-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:26px}
+.party-card{background:#FAFAFA;border:1px solid var(--border);border-radius:8px;padding:18px 20px;font-size:13.5px;border-top:4px solid var(--primary)}
+.party-card h3{font-size:14px;text-transform:uppercase;color:var(--secondary);margin-bottom:10px}
+.clause{margin-bottom:24px;text-align:justify;font-size:14px}
+.clause-header{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.clause-num{color:var(--primary);font-weight:800;font-size:14px;text-transform:uppercase;white-space:nowrap}
+.clause-title{color:var(--secondary);font-weight:700;font-size:14px;text-transform:uppercase}
+.service-block{background:#FFF;border:1px solid #EDF2F7;border-left:3px solid var(--primary);border-radius:4px;padding:12px 16px;margin:12px 0}
+.service-block h4{color:var(--secondary);font-size:13.5px;margin-bottom:6px}
+.service-block ul{padding-left:18px;font-size:13px}
+.service-block ul li{margin-bottom:5px}
+.service-block p{font-size:13px}
+.price-tag{display:inline-block;background:var(--secondary);color:#fff;font-weight:800;font-size:13px;padding:4px 12px;border-radius:6px;margin:4px 0}
+.price-tag.orange{background:var(--primary)}
+.highlight-box{background:#FFF7ED;border-left:4px solid var(--primary);padding:12px 16px;border-radius:4px;margin:14px 0;font-size:13.5px;color:#9A3412}
+.green-box{background:var(--green-bg);border-left:4px solid var(--green);padding:12px 16px;border-radius:4px;margin:14px 0;font-size:13.5px;color:#065F46}
+.table-container{margin:15px 0;border-radius:8px;overflow:hidden;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
+th{background:#F1F5F9;color:var(--secondary);padding:10px 14px;font-weight:700;text-transform:uppercase;font-size:12px;border-bottom:1px solid var(--border)}
+td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.total-row{background:var(--primary-light);font-weight:700;color:var(--secondary)}
+.total-row td{font-size:14px}
+.badge{display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-left:6px}
+.badge-in{background:#DCFCE7;color:#166534;border:1px solid #86EFAC}
+.badge-out{background:#F1F5F9;color:#475569;border:1px solid #CBD5E1}
+.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.pay-card{background:#F8FAFC;border:1px solid var(--border);border-top:3px solid var(--secondary);border-radius:8px;padding:16px}
+.pay-card.accent{border-top-color:var(--primary);background:#FFFBF7}
+.pay-card h4{font-size:13px;text-transform:uppercase;color:var(--secondary);margin-bottom:6px}
+.pay-card .big-num{font-size:22px;font-weight:900;color:var(--primary);margin-bottom:6px}
+.signatures-area{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:45px;padding-top:20px}
+.signature-box{border-top:1.5px solid #64748B;padding-top:12px;font-size:13px}
+.signature-name{font-weight:700;color:var(--secondary);font-size:14px}
+.actions-bar{text-align:center;margin-top:30px;display:flex;gap:12px;justify-content:center}
+.btn-print{background:var(--primary);color:#fff;border:none;padding:11px 26px;font-size:14px;font-weight:700;border-radius:6px;cursor:pointer;box-shadow:0 4px 6px -1px rgba(255,102,0,.3)}
+.btn-print:hover{background:var(--primary-dark)}
+.footer-note{font-size:12px;color:#64748B;text-align:center;margin-top:22px;border-top:1px solid var(--border);padding-top:14px}
+@media print{body{background:#fff;padding:0}.document-container{box-shadow:none;border:none;padding:18px 28px;max-width:100%}.actions-bar{display:none}.page-break{page-break-before:always}}
+@media(max-width:700px){.document-container{padding:28px 20px}.parties-grid,.pay-grid,.signatures-area{grid-template-columns:1fr}.header{flex-direction:column;gap:12px;text-align:center}.doc-meta{text-align:center}}
+</style>
+</head>
+<body>
+<div class="document-container">
+
+<header class="header">
+<div><div class="brand-title">VRT<span>X</span></div><div class="brand-sub">Vortex Labs S.A.S.</div></div>
+<div class="doc-meta">
+<p><strong>NIT:</strong> 902.104.421-7 &middot; Régimen Simple de Tributación</p>
+<p>Medellín, Antioquia, Colombia</p>
+<p>vortex.labs.co@gmail.com &middot; +57 314 833 7732</p>
+</div>
+</header>
+
+<div class="contract-title-area">
+<h1>Propuesta Técnico-Económica de Implementación Completa</h1>
+<h2>Ecosistema Digital 360&deg;: Web, Pagos Bold, SaaS Operativo &amp; Agente IA WhatsApp</h2>
+<span class="contract-num">PROPUESTA N.&deg; VRTX-2026-ELASTI-FULL</span>
+<p class="validity">Validez de la oferta: 15 días calendario &middot; Financiación: 60% en implementación + 40% en 3 contados mensuales</p>
+</div>
+
+<div class="parties-grid">
+<div class="party-card">
+<h3>🏢 El Proponente</h3>
+<p><strong>Razón Social:</strong> VORTEX LABS S.A.S.</p>
+<p><strong>NIT:</strong> 902.104.421-7</p>
+<p><strong>Representante Legal:</strong> Jesús David Cossio Vergara &mdash; C.C. 1.310.376.699</p>
+<p><strong>Especialidad:</strong> Soluciones 360&deg;, SaaS, IA &amp; Automatización</p>
+<p><strong>Contacto:</strong> vortex.labs.co@gmail.com &middot; +57 314 833 7732</p>
+</div>
+<div class="party-card">
+<h3>🏥 El Cliente</h3>
+<p><strong>Razón Social:</strong> ELASTIMEDIAS LTDA. (NIT 811.038.294)</p>
+<p><strong>Dirección:</strong> Edificio Comedal, Cra. 46 # 54-14, Cons. 1501, Medellín</p>
+<p><strong>Sitio Web:</strong> https://elastimedias.com/ (en GoDaddy)</p>
+<p><strong>Contacto:</strong> elastimedias@hotmail.com &middot; +57 304 388 0108 / 317 646 9719</p>
+</div>
+</div>
+
+<p style="font-size:13.5px;margin-bottom:20px;text-align:justify;">VORTEX LABS S.A.S. presenta a la gerencia de <strong>ELASTIMEDIAS LTDA.</strong> la propuesta integral para transformar su operación comercial, clínica y administrativa en un solo ecosistema conectado bajo <code>elastimedias.com</code>. Esta solución unifica la captación de pacientes particulares (B2C) y convenios institucionales (B2B), eliminando la desconexión entre su página web actual, su aplicativo en pruebas y la atención manual por WhatsApp.</p>
+
+<div class="clause">
+<div class="clause-header"><span class="clause-num">Primera.</span><span class="clause-title">Alcance de Módulos &amp; Entregables (Solución Completa)</span></div>
+
+<div class="service-block">
+<h4>Módulo 1. Nueva Plataforma Web + Pasarela Bold API + Base "El Coco" <span class="price-tag orange">$1.500.000 COP</span> <span class="badge badge-in">Fase 1</span></h4>
+<ul>
+<li><strong>Reemplazo total de WordPress</strong> en el hosting GoDaddy actual por arquitectura rápida, segura y responsive.</li>
+<li><strong>Catálogo Dual Autogestionable:</strong> Diferenciación clara entre línea personalizada a medida (medias de compresión, fajas postquirúrgicas, soportes/órtesis) y línea comercial por talla.</li>
+<li><strong>Pasarela Bold API:</strong> Checkout directo en web y generación de links de pago para WhatsApp.</li>
+<li><strong>Base "El Coco":</strong> Núcleo persistente de clientes, pedidos y pagos bajo cumplimiento de la Ley 1581 de 2012.</li>
+</ul>
+</div>
+
+<div class="service-block">
+<h4>Módulo 2. Producción Audiovisual Estratégica (8 Videos + Fotos) <span class="price-tag orange">$1.050.000 COP</span> <span class="badge badge-in">Fase 1</span></h4>
+<ul>
+<li>Planificación, guionización, grabación y edición de <strong>8 videos estratégicos</strong> (educativos, prevención, testimoniales, confección e instalaciones, moda/estética) + sesión fotográfica.</li>
+<li><strong>Modelo incluida:</strong> Vortex asume el valor de la modelo para la sesión de fotos y 3 videos.</li>
+</ul>
+</div>
+
+<div class="service-block">
+<h4>Módulo 3. SaaS Operativo Completo (Migración Segura de AppFlify) <span class="price-tag orange">$1.000.000 COP</span> <span class="badge badge-out">⏱ Semanas 2–4</span></h4>
+<p style="font-size:12.5px;color:#64748B;margin-bottom:6px;"><em>Valor regular $2.200.000 COP &mdash; Se descuentan $1.200.000 COP ya cubiertos en la arquitectura base y Landing de la Fase 1.</em></p>
+<ul>
+<li><strong>Reemplazo definitivo del aplicativo actual:</strong> Eliminación de errores de seguridad (CSP/cookies) y pérdida de estado de caja al reiniciar.</li>
+<li><strong>Agenda de Toma de Medidas:</strong> Citas en consultorio (Ed. Comedal), a domicilio o por videollamada.</li>
+<li><strong>Fichas Clínicas &amp; Medidas:</strong> Registro histórico de medidas antropométricas por paciente, fórmula médica y prenda.</li>
+<li><strong>Tablero de Producción (5 a 8 días hábiles):</strong> Control de estados desde corte/confección hasta control de calidad y entrega, con roles diferenciados (Gerencia, Recepción, Confección).</li>
+</ul>
+</div>
+
+<div class="service-block">
+<h4>Módulo 4. Agente IA en WhatsApp + Flujos de Venta y Agendamiento <span class="price-tag orange">$1.400.000 COP</span> <span class="badge badge-out">⏱ Semanas 4–5</span></h4>
+<ul>
+<li><strong>Atención 24/7 en 30–60 segundos:</strong> Agente conversacional natural entrenado con la voz de marca de Elastimedias y conectado en tiempo real a la base de datos por capas (sin inventar datos).</li>
+<li><strong>Flujos Inteligentes:</strong> Asesoría preventiva/producto, agendamiento automático de cita de medidas en calendario, envío de links de pago Bold y <strong>alertas automáticas</strong> al paciente cuando su prenda entra a confección o está lista.</li>
+</ul>
+</div>
+</div>
+
+<div class="clause page-break">
+<div class="clause-header"><span class="clause-num">Segunda.</span><span class="clause-title">Inversión Total &amp; Esquema de Financiación (60% / 40% en 3 Contados)</span></div>
+
+<div class="table-container">
+<table>
+<thead><tr><th>Módulo</th><th>Descripción Resumida</th><th>Tiempo Est.</th><th style="text-align:right">Valor (COP)</th></tr></thead>
+<tbody>
+<tr><td><strong>M1. Web + Bold + Base "El Coco"</strong></td><td>Migración WordPress en GoDaddy, catálogo autogestionable y pagos Bold.</td><td>Semana 1–2</td><td style="text-align:right">$1.500.000</td></tr>
+<tr><td><strong>M2. Producción Audiovisual</strong></td><td>8 videos estratégicos + fotos (modelo fotos y 3 videos asumida por Vortex).</td><td>Semana 1–2</td><td style="text-align:right">$1.050.000</td></tr>
+<tr><td><strong>M3. SaaS Operativo Completo</strong></td><td>Recepción, citas, toma de medidas, tablero producción 5–8d, caja y roles <em>(descuento -$1.200.000 de Fase 1 aplicado)</em>.</td><td>Semanas 2–4</td><td style="text-align:right">$1.000.000</td></tr>
+<tr><td><strong>M4. Agente IA WhatsApp</strong></td><td>Implementación única: bot con árbol estricto, agenda, Bold y alertas.</td><td>Semanas 4–5</td><td style="text-align:right">$1.400.000</td></tr>
+<tr class="total-row"><td colspan="2"><strong>TOTAL IMPLEMENTACIÓN COMPLETA (PAGO ÚNICO)</strong></td><td><strong>5 Semanas</strong></td><td style="text-align:right"><strong>$4.950.000 COP</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="pay-grid">
+<div class="pay-card accent">
+<h4>60% Durante la Implementación</h4>
+<div class="big-num">$2.970.000 COP</div>
+<ul style="padding-left:18px;font-size:13px;">
+<li><strong>30% Anticipo Inicial ($1.485.000):</strong> A la firma e inicio del proyecto.</li>
+<li><strong>30% Avance de Hitos ($1.485.000):</strong> Al completar Fase 1 + entrega de SaaS Operativo (Semana 3).</li>
+</ul>
+</div>
+<div class="pay-card">
+<h4>40% Restante en 3 Contados</h4>
+<div class="big-num">$1.980.000 COP</div>
+<ul style="padding-left:18px;font-size:13px;">
+<li><strong>Contado 1 (Mes 1 post-entrega):</strong> $660.000 COP</li>
+<li><strong>Contado 2 (Mes 2 post-entrega):</strong> $660.000 COP</li>
+<li><strong>Contado 3 (Mes 3 post-entrega):</strong> $660.000 COP</li>
+</ul>
+</div>
+</div>
+
+<div class="green-box">
+<strong>Garantía de Continuidad (Upgrade desde Fase 1):</strong> Si Elastimedias inicia contratando únicamente la <strong>Fase 1 ($2.550.000 COP)</strong>, al decidir escalar a la Implementación Completa se descuenta el 100% de lo invertido en Fase 1. El saldo restante de ampliación sería de <strong>$2.400.000 COP</strong> (60% en implementación = <strong>$1.440.000</strong> + 3 contados mensuales de <strong>$320.000</strong> = <strong>$960.000</strong>).
+</div>
+</div>
+
+<div class="clause">
+<div class="clause-header"><span class="clause-num">Tercera.</span><span class="clause-title">Servicios Mensuales Recurrentes (Soporte Full &amp; Operación IA)</span></div>
+<div class="table-container">
+<table>
+<thead><tr><th>Servicio Mensual</th><th>Qué Incluye</th><th style="text-align:right">Valor Mensual</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>Plan Soporte Full Vortex</strong><br><em>(Reemplaza el plan de $69.900 de Fase 1)</em></td>
+<td>Administración integral de todo el ecosistema (Web, Bold, SaaS Producción, Agente IA y base de datos), monitoreo continuo, backups, seguridad y soporte técnico prioritario.</td>
+<td style="text-align:right"><strong>$150.000 COP / mes</strong></td>
+</tr>
+<tr>
+<td><strong>Plan Servidor Agente IA WhatsApp</strong></td>
+<td>Alojamiento y operación del agente en servidores Vortex (plan inicial hasta 15.000 mensajes/mes; escalable a plan de $55.000/mes según volumen de tráfico).</td>
+<td style="text-align:right"><strong>Desde $39.900 COP / mes</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-box">
+<strong>Nota sobre costos de terceros:</strong> Las comisiones transaccionales de Bold (~2,9% por venta), la renovación de dominio/hosting en GoDaddy, el presupuesto de pauta en Meta/TikTok/Google y la verificación oficial de línea WhatsApp Business API (aprox. $4.900/mes según operador) son asumidos directamente por Elastimedias Ltda.
+</div>
+</div>
+
+<div class="clause">
+<div class="clause-header"><span class="clause-num">Cuarta.</span><span class="clause-title">Aceptación de Propuesta</span></div>
+<p style="font-size:13px;">Para dar inicio bajo la modalidad de Implementación Completa (60% / 40% en 3 contados) y proceder a la emisión del contrato definitivo, las partes suscriben en señal de conformidad:</p>
+</div>
+
+<div class="signatures-area">
+<div class="signature-box"><div style="height:50px"></div>
+<p class="signature-name">JESÚS DAVID COSSIO VERGARA</p>
+<p>Representante Legal — VORTEX LABS S.A.S.</p>
+<p>NIT 902.104.421-7 &middot; vortex.labs.co@gmail.com</p>
+</div>
+<div class="signature-box"><div style="height:50px"></div>
+<p class="signature-name">NORA [COMPLETAR APELLIDOS]</p>
+<p>Representante Legal — ELASTIMEDIAS LTDA.</p>
+<p>NIT 811.038.294 &middot; elastimedias@hotmail.com</p>
+<p style="margin-top:10px">Firma: ____________________ &nbsp;&nbsp; Fecha: ____ / ____ / 2026</p>
+</div>
+</div>
+
+<div class="actions-bar">
+<button class="btn-print" onclick="window.print()">🖨️ Imprimir / Guardar Propuesta en PDF</button>
+</div>
+<p class="footer-note">Vortex Labs S.A.S. &middot; Propuesta VRTX-2026-ELASTI-FULL &middot; $4.950.000 COP (60% implementación + 40% en 3 contados) + $150.000/mes Soporte Full</p>
+</div>
+</body>
+</html>
+

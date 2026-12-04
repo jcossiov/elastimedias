@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guiones y Storyboards — Elastimedias — Vortex Labs S.A.S.</title>
+<style>
+  @page {
+    size: letter;
+    margin: 9mm 12mm 10mm 12mm;
+  }
+
+  :root {
+    --ivory: #FAF8F5;
+    --stone: #F3EFEA;
+    --ink: #0F172A;
+    --muted: #475569;
+    --subtle: #64748B;
+    --teal: #0F766E;
+    --teal-soft: #F0FDFA;
+    --accent: #C2410C;
+    --accent-soft: #FFF7ED;
+    --border: #E2DDD5;
+    --white: #FFFFFF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Plus Jakarta Sans", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background: #ECEAE4;
+    line-height: 1.4;
+    font-size: 8.6pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 215.9mm;
+    min-height: 279.4mm;
+    margin: 16px auto;
+    background: var(--ivory);
+    padding: 10mm 13mm;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  @media print {
+    body { background: var(--ivory); }
+    .page {
+      width: auto;
+      min-height: 258mm;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+      page-break-after: always;
+    }
+    .page:last-child { page-break-after: auto; }
+  }
+
+  .masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1.5px solid var(--ink);
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+  }
+
+  .brand-lockup { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+  .vrtx { font-weight: 900; font-size: 14pt; letter-spacing: -0.5px; color: var(--ink); }
+  .vrtx span { color: #FF6600; }
+  .brand-div { color: var(--subtle); font-size: 7.6pt; text-transform: uppercase; letter-spacing: 1.4px; font-weight: 700; }
+  .folio { text-align: right; font-size: 7.4pt; color: var(--subtle); letter-spacing: 0.5px; text-transform: uppercase; font-weight: 600; white-space: nowrap; }
+  .folio strong { color: var(--ink); }
+
+  .hero-editorial {
+    background: var(--stone);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+  }
+
+  .eyebrow {
+    font-size: 7.1pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: var(--teal);
+    margin-bottom: 4px;
+  }
+
+  .hero-editorial h1 {
+    font-family: Georgia, "Cormorant Garamond", "Times New Roman", serif;
+    font-size: 20pt;
+    line-height: 1.08;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .hero-editorial h1 em { font-style: italic; color: var(--teal); }
+  .hero-lead { font-size: 8.6pt; color: var(--muted); }
+
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 3px;
+    margin: 9px 0 6px 0;
+  }
+
+  .sec-head h2 { font-size: 9.5pt; text-transform: uppercase; letter-spacing: 0.7px; color: var(--ink); font-weight: 800; }
+  .sec-num { font-family: Georgia, serif; font-style: italic; color: var(--teal); font-size: 10pt; margin-right: 5px; }
+  .sec-note { font-size: 7.2pt; color: var(--subtle); font-weight: 600; }
+
+  .script-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--stone);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--teal);
+    border-radius: 7px;
+    padding: 7px 11px;
+    margin-bottom: 6px;
+  }
+
+  .script-header.ad { border-left-color: var(--accent); }
+  .script-header h3 { font-size: 9.2pt; font-weight: 800; color: var(--ink); }
+  .script-header p { font-size: 7.6pt; color: var(--muted); margin-top: 1px; }
+
+  .badge {
+    display: inline-block;
+    padding: 1.5px 7px;
+    border-radius: 999px;
+    font-size: 6.8pt;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .b-teal { background: #CCFBF1; color: #115E59; }
+  .b-ink { background: #E2E8F0; color: #0F172A; }
+  .b-orange { background: #FFEDD5; color: #9A3412; }
+
+  .table-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 7.7pt; text-align: left; }
+  thead th {
+    background: var(--stone);
+    color: var(--ink);
+    font-size: 6.8pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 5px 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  tbody td {
+    padding: 4.8px 8px;
+    border-bottom: 1px solid #EFECE6;
+    vertical-align: top;
+    color: var(--muted);
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody td strong { color: var(--ink); }
+
+  .quote {
+    color: var(--ink);
+    font-style: italic;
+    font-weight: 600;
+  }
+
+  .overlay-tag {
+    display: inline-block;
+    background: #0F172A;
+    color: #FAF8F5;
+    padding: 1.5px 6px;
+    border-radius: 4px;
+    font-size: 7pt;
+    font-weight: 700;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 11px;
+  }
+  .card.teal { background: var(--teal-soft); border-color: #99F6E4; }
+  .card.stone { background: var(--stone); }
+  .card h4 { font-size: 8pt; text-transform: uppercase; color: var(--teal); margin-bottom: 4px; font-weight: 800; }
+
+  .q-item {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 4.5px 9px;
+    margin-bottom: 4px;
+  }
+  .q-item .q-title { font-size: 7.9pt; font-weight: 800; color: var(--teal); }
+  .q-item .q-ask { font-size: 8.1pt; font-weight: 700; color: var(--ink); margin: 1.5px 0; }
+  .q-item .q-why { font-size: 7.3pt; color: var(--muted); }
+
+  .page-footer {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.2pt;
+    color: var(--subtle);
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================================================================= -->
+<!-- PÁGINA 1: PORTADA, MATRIZ GENERAL Y GUION V1 (PANEO WEB INTERACTIVO)     -->
+<!-- ======================================================================= -->
+<section class="page">
+  <div>
+    <header class="masthead">
+      <div class="brand-lockup">
+        <div class="vrtx">VRT<span>X</span></div>
+        <div class="brand-div">Vortex Labs S.A.S. &times; Elastimedias Ltda.</div>
+      </div>
+      <div class="folio">
+        <strong>LIBRO DE GUIONES &amp; STORYBOARDS</strong><br>
+        Contrato VRTX-2026-ELASTI-01 · Página 1 / 5
+      </div>
+    </header>
+
+    <div class="hero-editorial">
+      <div class="eyebrow">Scripts, Documentary Interview &amp; Visual Storyboards</div>
+      <h1>Guiones de Conversión, Storytelling &amp; <em>Paneo Clínico</em></h1>
+      <p class="hero-lead">
+        Guiones palabra por palabra, ganchos de los primeros 3 segundos (<em>hooks</em>), textos en pantalla, preguntas estilo documental y descripciones plano a plano para los <strong>8 videos</strong> y las <strong>10 fotografías</strong> de Elastimedias Ltda.
+      </p>
+    </div>
+
+    <div class="sec-head">
+      <h2><span class="sec-num">01</span> Matriz Estratégica de los 8 Videos</h2>
+      <span class="sec-note">Cada pieza tiene un único objetivo comercial o de confianza</span>
+    </div>
+
+    <div class="table-box">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:8%">ID</th>
+            <th style="width:27%">Título / Ángulo</th>
+            <th style="width:16%">Formato</th>
+            <th style="width:21%">Elenco</th>
+            <th style="width:28%">Objetivo &amp; Cierre (CTA)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>V1</strong></td>
+            <td><strong>Paneo Interactivo Web</strong></td>
+            <td><span class="badge b-teal">16:9</span> 25–30s</td>
+            <td>Modelo + Manos Experta</td>
+            <td>Interactividad Hero / Sección Atelier Web</td>
+          </tr>
+          <tr>
+            <td><strong>V2</strong></td>
+            <td><strong>Documental: 23 Años Cosiendo Salud</strong></td>
+            <td><span class="badge b-teal">16:9</span> 2m + 3 Reels</td>
+            <td>Experta (+20 años)</td>
+            <td>Autoridad clínica + retargeting confianza</td>
+          </tr>
+          <tr>
+            <td><strong>V3</strong></td>
+            <td><strong>Ad 1: Piernas como plomo (Docentes)</strong></td>
+            <td><span class="badge b-orange">9:16</span> 32s</td>
+            <td>Modelo (Outfit Docente)</td>
+            <td>Línea Comercial Bold ($68k–$75k)</td>
+          </tr>
+          <tr>
+            <td><strong>V4</strong></td>
+            <td><strong>Ad 2: Droguería vs. A Medida</strong></td>
+            <td><span class="badge b-orange">9:16</span> 38s</td>
+            <td>Modelo + Manos Experta</td>
+            <td>Medias a Medida ($139k+) · Agendar cita</td>
+          </tr>
+          <tr>
+            <td><strong>V5</strong></td>
+            <td><strong>Ad 3: Faja Post-Op sin marcas</strong></td>
+            <td><span class="badge b-orange">9:16</span> 36s</td>
+            <td>Modelo (Faja Short)</td>
+            <td>Fajas a Medida ($235k–$355k) · Cita/WA</td>
+          </tr>
+          <tr>
+            <td><strong>V6</strong></td>
+            <td><strong>Ad 4: "Para tu mamá" (Familiar)</strong></td>
+            <td><span class="badge b-orange">9:16</span> 36s</td>
+            <td>Modelo + Voz asesora</td>
+            <td>Hijos 28–50a · Domicilio / Comedal WA</td>
+          </tr>
+          <tr>
+            <td><strong>V7</strong></td>
+            <td><strong>Consolidación Institucional B2B</strong></td>
+            <td><span class="badge b-teal">16:9</span> + 9:16 55s</td>
+            <td>Experta (+20 años)</td>
+            <td>LinkedIn, Compensar, EPS, UdeA, FOMAG</td>
+          </tr>
+          <tr>
+            <td><strong>V8</strong></td>
+            <td><strong>Tour Comedal &amp; Toma de Medidas</strong></td>
+            <td><span class="badge b-ink">9:16</span> 50s</td>
+            <td>Empleada #2 + Modelo</td>
+            <td>Mata objeción ubicación y espera 5–8 días</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec-head">
+      <h2><span class="sec-num">02</span> Guion &amp; Storyboard V1 — Video Paneo Interactivo Web</h2>
+      <span class="sec-note">Exportar sin audio (&lt; 8 MB) para bucle fluido en elastimedias.com</span>
+    </div>
+
+    <div class="script-header">
+      <div>
+        <h3>V1 · "Atelier Clínico en Acción" (16:9 · 26 segundos · Movimiento continuo de gimbal/slider)</h3>
+        <p>En la web se conecta con los 4 capítulos interactivos: Medidas → Lycra Powernet → Costura plana → Entrega.</p>
+      </div>
+      <span class="badge b-teal">WEB HERO / ATELIER</span>
+    </div>
+
+    <div class="table-box">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:13%">Timecode</th>
+            <th style="width:24%">Plano &amp; Movimiento</th>
+            <th style="width:39%">Acción Exacta en Cámara</th>
+            <th style="width:24%">Capítulo Web Vinculado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>00:00–00:06</strong></td>
+            <td>Paneo lateral suave (35mm, luz ventana)</td>
+            <td>Modelo sentada en camilla limpia; Empleada #2 rodea suavemente tobillo (<strong>cB</strong>) y pantorrilla (<strong>cC</strong>) con cinta métrica flexible.</td>
+            <td><span class="overlay-tag">01 · Medidas matutinas</span></td>
+          </tr>
+          <tr>
+            <td><strong>00:06–00:13</strong></td>
+            <td>Travelling macro sobre mesa de corte</td>
+            <td>Manos expertas deslizan tijera/patrón sobre rollo de tela <strong>Lycra Powernet 82/18</strong> color piel cálido; se aprecia tejido transpirable.</td>
+            <td><span class="overlay-tag">02 · Lycra Powernet 82/18</span></td>
+          </tr>
+          <tr>
+            <td><strong>00:13–00:20</strong></td>
+            <td>Primer plano aguja / máquina plana</td>
+            <td>Confección de la <strong>costura plana posterior</strong> y el elástico suave de terminación que evita que la media se baje o lastime.</td>
+            <td><span class="overlay-tag">03 · Costura plana anatómica</span></td>
+          </tr>
+          <tr>
+            <td><strong>00:20–00:26</strong></td>
+            <td>Plano medio abierto en movimiento</td>
+            <td>Modelo caminando tranquila y segura con sus medias a medida de puntera abierta en el consultorio limpio.</td>
+            <td><span class="overlay-tag">04 · Entrega 5–8 días hábiles</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <span>Elastimedias Ltda. · Libro de Guiones &amp; Storyboards</span>
+    <span>Página 1 / 5</span>
+  </footer>
+</section>
+
+<!-- ======================================================================= -->
+<!-- PÁGINA 2: V2 DOCUMENTAL "23 AÑOS COSIENDO SALUD" (7 PREGUNTAS)           -->
+<!-- ======================================================================= -->
+<section class="page">
+  <div>
+    <header class="masthead">
+      <div class="brand-lockup">
+        <div class="vrtx">VRT<span>X</span></div>
+        <div class="brand-div">Estrategia Documental · Experta (+20 Años)</div>
+      </div>
+      <div class="folio">
+        <strong>LIBRO DE GUIONES &amp; STORYBOARDS</strong><br>
+        Video V2 (Documental) · Página 2 / 5
+      </div>
+    </header>
+
+    <div class="script-header">
+      <div>
+        <h3>V2 · Documental: "23 Años Cosiendo Salud" (16:9 · 2:00 min + 3 Cortes Reels 9:16)</h3>
+        <p>Protagonista: Experta con +20 años (Doña Nora / confeccionista senior). <strong>Cero teleprompter: entrevista real</strong> con B-roll del taller.</p>
+      </div>
+      <span class="badge b-teal">DOCUMENTAL + 3 REELS</span>
+    </div>
+
+    <div class="card teal" style="margin-bottom: 8px;">
+      <h4>Indicaciones para el Entrevistador y el Filmmaker en Set A</h4>
+      <p style="font-size:7.9pt; color:var(--muted);">
+        La Experta mira ligeramente a un lado del lente (hacia el entrevistador, estilo Netflix/documental). El entrevistador hace la pregunta fuera de cámara y <strong>espera 2 segundos en silencio</strong> antes y después de cada respuesta para tener cortes limpios. Cámara B (o 2ª pasada) graba manos sosteniendo la prenda, costuras y rostro atento.
+      </p>
+    </div>
+
+    <div class="sec-head">
+      <h2><span class="sec-num">03</span> Las 7 Preguntas Disparadoras del Documental</h2>
+      <span class="sec-note">Enviar a la experta 48h antes solo para familiarizarse, sin memorizar</span>
+    </div>
+
+    <div class="q-item">
+      <div class="q-title">Pregunta 1 · El Origen (Gancho emocional)</div>
+      <div class="q-ask">“Cuando empezaste hace más de 20 años, ¿qué veías que pasaba con los pacientes que compraban medias genéricas en la calle?”</div>
+      <div class="q-why"><strong>Qué buscamos capturar:</strong> La indignación sana / empatía al ver personas con dolor que gastaban plata en medias que les cortaban la circulación o terminaban guardadas en un cajón.</div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-title">Pregunta 2 · La Diferencia Física (Corte 9:16 #1)</div>
+      <div class="q-ask">“Si pongo una media común de droguería al lado de una hecha aquí en Elastimedias, ¿qué siente el cuerpo en la primera semana?”</div>
+      <div class="q-why"><strong>Qué buscamos capturar:</strong> Explicación sencilla del gradiente real (aprieta firme en el tobillo y sube descansado hacia la rodilla) vs. una media común que aprieta parejo.</div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-title">Pregunta 3 · El Secreto del Horario Matutino (Corte 9:16 #2)</div>
+      <div class="q-ask">“Mucha gente se sorprende cuando les dicen que las medidas se toman entre 8 y 12 de la mañana. ¿Qué pasa si se miden en la tarde?”</div>
+      <div class="q-why"><strong>Qué buscamos capturar:</strong> Autoridad clínica pura: en la tarde el pie ya está inflamado y la medida quedaría floja cuando la pierna desinflame.</div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-title">Pregunta 4 · Material y Confección (Lycra Powernet 82/18)</div>
+      <div class="q-ask">“¿Por qué trabajan con Lycra Powernet, costura plana y puntera abierta, y qué cambia para alguien recién operado o con quemaduras?”</div>
+      <div class="q-why"><strong>Qué buscamos capturar:</strong> Que muestre con sus manos la tela real, la costura plana que no talla cicatrices ni úlceras y la comodidad de los dedos libres.</div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-title">Pregunta 5 · La Historia Humana que Marca</div>
+      <div class="q-ask">“Cuéntame de algún paciente o docente que llegó muy agotado o con fórmula difícil y volvió feliz después de usar su prenda a medida.”</div>
+      <div class="q-why"><strong>Qué buscamos capturar:</strong> Prueba social real (sin dar nombres propios por Ley 1581) que conecte el trabajo artesanal con la calidad de vida.</div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-title">Pregunta 6 · Objeción de los 5 a 8 Días Hábiles (Corte 9:16 #3)</div>
+      <div class="q-ask">“Hoy todo el mundo quiere entrega al día siguiente. ¿Qué le dices a quien pregunta por qué tarda de 5 a 8 días hábiles?”</div>
+      <div class="q-why"><strong>Qué buscamos capturar:</strong> Reencuadre de valor: "No sacamos una caja de bodega; patronamos, cortamos y cosemos milímetro a milímetro para tu pierna".</div>
+    </div>
+
+    <div class="q-item">
+      <div class="q-title">Pregunta 7 · Invitación Serena de Cierre</div>
+      <div class="q-ask">“Si alguien tiene hoy su fórmula médica en el bolsillo y no se ha animado a pedir cita, ¿qué le dirías mirando a la cámara?”</div>
+      <div class="q-why"><strong>Qué buscamos capturar:</strong> Cierre cálido y humano invitando al Edificio Comedal Cons. 1501, a domicilio o por videollamada.</div>
+    </div>
+
+    <div class="card stone">
+      <h4>Estructura de Montaje Final (2:00 min) &amp; 3 Micro-Reels Automáticos</h4>
+      <p style="font-size:7.8pt; color:var(--muted);">
+        <strong>Edición larga (Web/YouTube):</strong> 00:00 Gancho P1 + B-roll silencioso → 00:15 Origen &amp; Gradiente (P1–P2) → 00:45 Horario 8am–12m &amp; Lycra Powernet (P3–P4) → 01:15 Historia humana + Reencuadre 5–8 días (P5–P6) → 01:40 Invitación P7. <strong>De esta misma entrevista salen 3 Reels 9:16</strong> usando las respuestas de P2, P3 y P6.
+      </p>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <span>Elastimedias Ltda. · Guía Documental (Sin Teleprompter)</span>
+    <span>Página 2 / 5</span>
+  </footer>
+</section>
+
+<!-- ======================================================================= -->
+<!-- PÁGINA 3: GUIONES COMPLETOS V3 Y V4 (ADS DE CONVERSIÓN DIRECTA)          -->
+<!-- ======================================================================= -->
+<section class="page">
+  <div>
+    <header class="masthead">
+      <div class="brand-lockup">
+        <div class="vrtx">VRT<span>X</span></div>
+        <div class="brand-div">Guiones &amp; Storyboards · Meta &amp; TikTok Ads</div>
+      </div>
+      <div class="folio">
+        <strong>LIBRO DE GUIONES &amp; STORYBOARDS</strong><br>
+        Ads Conversión V3 y V4 · Página 3 / 5
+      </div>
+    </header>
+
+    <div class="script-header ad">
+      <div>
+        <h3>V3 · Ad 1: "Piernas como plomo" — Docentes &amp; Oficina (9:16 · 32s · Con Modelo)</h3>
+        <p><strong>Objetivo:</strong> Venta impulsiva de Línea Comercial por Talla ($68.000–$75.000 COP) con pago directo en línea Bold.</p>
+      </div>
+      <span class="badge b-orange">CONVERSIÓN BOLD</span>
+    </div>
+
+    <div class="table-box" style="margin-bottom: 12px;">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:11%">Tiempo</th>
+            <th style="width:26%">Plano &amp; Acción</th>
+            <th style="width:41%">Guion Literal (Voz / Diálogo)</th>
+            <th style="width:22%">Texto en Pantalla</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>00–03s</strong><br>(Hook)</td>
+            <td>Plano medio-bajo: modelo sentándose al final del día, masajeando pantorrilla con gesto de agotamiento.</td>
+            <td class="quote">“¿Llegas a las 3 de la tarde sintiendo las piernas como plomo o con calambres?”</td>
+            <td><span class="overlay-tag">¿Piernas pesadas al final del día?</span></td>
+          </tr>
+          <tr>
+            <td><strong>03–12s</strong><br>(Agitación)</td>
+            <td>Corte dinámico: modelo colocándose media preventiva suave; gráfico sutil de flechas ascendiendo desde el tobillo.</td>
+            <td class="quote">“Si eres docente, trabajas en oficina o pasas horas de pie, tus venas trabajan el doble para regresar la sangre.”</td>
+            <td><span class="overlay-tag">15–20 mmHg · Prevención real</span></td>
+          </tr>
+          <tr>
+            <td><strong>12–24s</strong><br>(Demo)</td>
+            <td>Detalle tobillo, tejido transpirable y modelo caminando ágil con zapato cerrado.</td>
+            <td class="quote">“En Elastimedias llevamos más de 23 años confeccionando compresión médica. Nuestra línea preventiva por talla te da descanso diario sin apretar mal ni enrollarse.”</td>
+            <td><span class="overlay-tag">Tallas S–XL · Despacho 1–2 días</span></td>
+          </tr>
+          <tr>
+            <td><strong>24–32s</strong><br>(Cierre)</td>
+            <td>Modelo sonriendo relajada + toma rápida seleccionando talla en celular y botón Bold.</td>
+            <td class="quote">“Pídelas hoy en elastimedias.com y paga fácil con Bold por PSE, Nequi o tarjeta.”</td>
+            <td><span class="overlay-tag">Compra en elastimedias.com</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="script-header ad">
+      <div>
+        <h3>V4 · Ad 2: "Media de Droguería vs. A Medida" (9:16 · 38s · Modelo + Manos Experta)</h3>
+        <p><strong>Objetivo:</strong> Captar pacientes particulares de alto margen para Medias hasta la Rodilla / Pantalón a Medida ($139.000+).</p>
+      </div>
+      <span class="badge b-orange">ALTO MARGEN · A MEDIDA</span>
+    </div>
+
+    <div class="table-box">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:11%">Tiempo</th>
+            <th style="width:26%">Plano &amp; Acción</th>
+            <th style="width:41%">Guion Literal (Voz / Diálogo)</th>
+            <th style="width:22%">Texto en Pantalla</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>00–03s</strong><br>(Hook)</td>
+            <td>Primer plano: mano estirando una media genérica floja frente a cámara y negando con la mano.</td>
+            <td class="quote">“Si compras medias de compresión en cualquier esquina sin que te tomen medidas… cuidado.”</td>
+            <td><span class="overlay-tag">¡No pidas compresión por pedir!</span></td>
+          </tr>
+          <tr>
+            <td><strong>03–14s</strong><br>(Contraste)</td>
+            <td>Modelo en camilla mientras Empleada #2 rodea su tobillo (cB) y pantorrilla (cC) con cinta métrica flexible.</td>
+            <td class="quote">“Una media genérica aprieta igual en todas partes y puede cortar tu circulación. La compresión médica real necesita más presión en el tobillo y disminuir al subir.”</td>
+            <td><span class="overlay-tag">100% tobillo → 70% pantorrilla</span></td>
+          </tr>
+          <tr>
+            <td><strong>14–28s</strong><br>(Prueba)</td>
+            <td>Macro de Lycra Powernet 82/18 estirándose, costura plana posterior y puntera abierta en pie de la modelo.</td>
+            <td class="quote">“Por eso en Elastimedias las fabricamos sobre tus medidas reales en Lycra Powernet 82/18, con costura plana y puntera abierta para que no tallen ni se bajen.”</td>
+            <td><span class="overlay-tag">Lycra Powernet · Puntera abierta</span></td>
+          </tr>
+          <tr>
+            <td><strong>28–38s</strong><br>(Cierre)</td>
+            <td>Modelo caminando cómoda en Cons. 1501 junto a cinta métrica y prenda terminada.</td>
+            <td class="quote">“Agenda tu toma de medidas en el Edificio Comedal, a domicilio o por videollamada en elastimedias.com.”</td>
+            <td><span class="overlay-tag">Agenda hoy · Entrega 5–8 días</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card stone">
+      <h4>Tips de Dirección para V3 y V4 en Rodaje</h4>
+      <p style="font-size:7.8pt; color:var(--muted);">
+        Grabar los primeros 3 segundos (<strong>00–03s</strong>) dos veces con distinta entonación: una más pausada/empática (Meta Facebook para público adulto/docentes) y otra más directa y enérgica (Instagram Reels / TikTok). Así podremos testear 2 ganchos en pauta sin repetir rodaje.
+      </p>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <span>Elastimedias Ltda. · Guiones Ads V3 y V4</span>
+    <span>Página 3 / 5</span>
+  </footer>
+</section>
+
+<!-- ======================================================================= -->
+<!-- PÁGINA 4: GUIONES COMPLETOS V5 Y V6 (POST-OP Y "PARA TU MAMÁ")           -->
+<!-- ======================================================================= -->
+<section class="page">
+  <div>
+    <header class="masthead">
+      <div class="brand-lockup">
+        <div class="vrtx">VRT<span>X</span></div>
+        <div class="brand-div">Guiones &amp; Storyboards · Post-Op &amp; Emocional</div>
+      </div>
+      <div class="folio">
+        <strong>LIBRO DE GUIONES &amp; STORYBOARDS</strong><br>
+        Ads Conversión V5 y V6 · Página 4 / 5
+      </div>
+    </header>
+
+    <div class="script-header ad">
+      <div>
+        <h3>V5 · Ad 3: "Postquirúrgico sin marcas ni rollos" (9:16 · 36s · Con Modelo)</h3>
+        <p><strong>Objetivo:</strong> Captar pacientes post-lipoescultura o cirugía abdominal para Faja Short ($235k) y Media Pantalón Tipo Faja ($355k).</p>
+      </div>
+      <span class="badge b-orange">FAJAS POST-OP</span>
+    </div>
+
+    <div class="table-box" style="margin-bottom: 12px;">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:11%">Tiempo</th>
+            <th style="width:26%">Plano &amp; Acción</th>
+            <th style="width:41%">Guion Literal (Voz / Diálogo)</th>
+            <th style="width:22%">Texto en Pantalla</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>00–03s</strong><br>(Hook)</td>
+            <td>Modelo sentada derecha mostrando cintura limpia sin dobleces bajo luz natural suave.</td>
+            <td class="quote">“¿Tu faja postquirúrgica se enrolla al sentarte o los broches te lastiman la piel?”</td>
+            <td><span class="overlay-tag">¿Tu faja post-op se enrolla?</span></td>
+          </tr>
+          <tr>
+            <td><strong>03–15s</strong><br>(Agitación)</td>
+            <td>Paneo lento vertical mostrando el tiro alto hasta la base del busto, cargaderas ajustables y frente continuo sin cierres.</td>
+            <td class="quote">“Después de una cirugía, una faja mal ajustada retrasa tu desinflamación. La nuestra llega hasta la base del busto, trae cargaderas ajustables y cero broches agresivos.”</td>
+            <td><span class="overlay-tag">Tiro alto · Sin broches ni cierres</span></td>
+          </tr>
+          <tr>
+            <td><strong>15–27s</strong><br>(Demo)</td>
+            <td>Modelo girando suave (frente/espalda) y plano detalle mostrando tela respirable + opción doble función vascular.</td>
+            <td class="quote">“La confeccionamos sobre tus medidas reales en 5 a 8 días hábiles, con zona perineal abierta o cerrada según tu indicación médica.”</td>
+            <td><span class="overlay-tag">Hecha sobre tus medidas exactas</span></td>
+          </tr>
+          <tr>
+            <td><strong>27–36s</strong><br>(Cierre)</td>
+            <td>Toma rápida de cinta métrica en cintura + pantalla de WhatsApp recibiendo foto de fórmula.</td>
+            <td class="quote">“Envíanos tu fórmula por WhatsApp o agenda tu toma de medidas en elastimedias.com.”</td>
+            <td><span class="overlay-tag">Cotiza tu cita en elastimedias.com</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="script-header ad">
+      <div>
+        <h3>V6 · Ad 4: "Para tu mamá" — Regalo de Alivio Real (9:16 · 36s · Storytelling Familiar)</h3>
+        <p><strong>Objetivo:</strong> Convertir a hijos/familiares (28–50 años) en Meta Ads que buscan aliviar el dolor venoso de su mamá.</p>
+      </div>
+      <span class="badge b-orange">HOOK FAMILIAR · WA</span>
+    </div>
+
+    <div class="table-box">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:11%">Tiempo</th>
+            <th style="width:26%">Plano &amp; Acción</th>
+            <th style="width:41%">Guion Literal (Voz cálida en off + escena real)</th>
+            <th style="width:22%">Texto en Pantalla</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>00–04s</strong><br>(Hook)</td>
+            <td>Modelo (~45 años) sentada en sillón descansando las piernas al atardecer, gesto de molestia leve en tobillo.</td>
+            <td class="quote">“Si escuchas a tu mamá quejarse cada noche de calambres, hinchazón o dolor por las várices…”</td>
+            <td><span class="overlay-tag">¿Tu mamá sufre de várices o calambres?</span></td>
+          </tr>
+          <tr>
+            <td><strong>04–16s</strong><br>(Empatía)</td>
+            <td>Transición cálida: Empleada #2 atendiéndola con sonrisa y suavidad en camilla tomando medidas con cinta métrica.</td>
+            <td class="quote">“No le regales medias genéricas que termina guardando porque le tallan mal. En Elastimedias vamos a domicilio en Medellín o la atendemos en el Edificio Comedal.”</td>
+            <td><span class="overlay-tag">Atención en Comedal o a domicilio</span></td>
+          </tr>
+          <tr>
+            <td><strong>16–28s</strong><br>(Prueba)</td>
+            <td>Modelo caminando ligera y sonriendo tranquila con sus medias a medida puestas.</td>
+            <td class="quote">“Son más de 23 años devolviendo descanso real con prendas médicas hechas para su anatomía exacta.”</td>
+            <td><span class="overlay-tag">+23 años · Alivio real a medida</span></td>
+          </tr>
+          <tr>
+            <td><strong>28–36s</strong><br>(Cierre)</td>
+            <td>Plano cercano limpio de manos entregando empaque + icono WhatsApp.</td>
+            <td class="quote">“Escríbenos hoy por WhatsApp y regálale piernas descansadas de verdad.”</td>
+            <td><span class="overlay-tag">Agenda para tu mamá por WhatsApp</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card teal">
+      <h4>Por qué V5 y V6 cierran ventas sin descuento agresivo</h4>
+      <p style="font-size:7.8pt; color:var(--muted);">
+        En salud y postoperatorio el cliente <strong>no busca lo más barato, busca no equivocarse</strong>. V5 elimina el miedo al dolor de broches y costuras; V6 convierte el precio de la prenda a medida en un acto de cuidado hacia la mamá, reduciendo la fricción del desplazamiento al ofrecer toma de medidas a domicilio.
+      </p>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <span>Elastimedias Ltda. · Guiones Ads V5 y V6</span>
+    <span>Página 4 / 5</span>
+  </footer>
+</section>
+
+<!-- ======================================================================= -->
+<!-- PÁGINA 5: V7 B2B, V8 TOUR COMEDAL Y SHOTLIST 10 FOTOS                   -->
+<!-- ======================================================================= -->
+<section class="page">
+  <div>
+    <header class="masthead">
+      <div class="brand-lockup">
+        <div class="vrtx">VRT<span>X</span></div>
+        <div class="brand-div">Institucional B2B · Tour Comedal · 10 Fotos</div>
+      </div>
+      <div class="folio">
+        <strong>LIBRO DE GUIONES &amp; STORYBOARDS</strong><br>
+        V7, V8 y Shotlist F1–F10 · Página 5 / 5
+      </div>
+    </header>
+
+    <div class="script-header">
+      <div>
+        <h3>V7 · Consolidación Institucional B2B (16:9 + 9:16 · 55s · Experta +20 años)</h3>
+        <p><strong>Destino:</strong> LinkedIn, Compensar, EPS, Universidades (UdeA), FOMAG y médicos vasculares/plásticos remitentes.</p>
+      </div>
+      <span class="badge b-teal">LINKEDIN / B2B</span>
+    </div>
+
+    <div class="table-box" style="margin-bottom: 9px;">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:12%">Tiempo</th>
+            <th style="width:28%">Plano / B-Roll</th>
+            <th style="width:60%">Guion Literal (Tono sobrio, institucional y seguro)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>00–10s</strong></td>
+            <td>Plano medio Experta en Cons. 1501 ordenado.</td>
+            <td class="quote">“Durante más de 23 años, en Elastimedias hemos acompañado a pacientes de entidades como el Magisterio (FOMAG), la Universidad de Antioquia y especialistas vasculares.”</td>
+          </tr>
+          <tr>
+            <td><strong>10–30s</strong></td>
+            <td>B-roll órtesis (guantes, máscaras, fundas muñón), fajas y medias en taller.</td>
+            <td class="quote">“Fabricamos bajo fórmula médica prendas de compresión vascular, linfática, presoterapia para quemaduras, fundas para muñón y fajas postquirúrgicas en Lycra Powernet certificada.”</td>
+          </tr>
+          <tr>
+            <td><strong>30–45s</strong></td>
+            <td>Experta revisando control de calidad + atención en camilla.</td>
+            <td class="quote">“Contamos con capacidad propia en Medellín, atención presencial, domiciliaria y por videollamada nacional, y cumplimiento estricto de protección de datos Ley 1581.”</td>
+          </tr>
+          <tr>
+            <td><strong>45–55s</strong></td>
+            <td>Experta a cámara + logo y correo corporativo.</td>
+            <td class="quote">“Si su entidad o equipo médico busca un aliado confiable en confección clínica a medida, conversemos en elastimedias.com.”</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="script-header">
+      <div>
+        <h3>V8 · Tour Edificio Comedal &amp; Toma de Medidas (9:16 · 50s · Empleada #2 + Modelo)</h3>
+        <p><strong>Objetivo:</strong> Matar la desconfianza ("¿sí existen?") y explicar la cita matutina (8am–12m) y la entrega en 5–8 días hábiles.</p>
+      </div>
+      <span class="badge b-ink">REEL FIJADO / MATA-OBJECIONES</span>
+    </div>
+
+    <div class="table-box" style="margin-bottom: 9px;">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:12%">Tiempo</th>
+            <th style="width:28%">Plano &amp; Recorrido</th>
+            <th style="width:60%">Guion Literal (Empleada #2 guiando a cámara)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>00–06s</strong></td>
+            <td>Empleada #2 en fachada/lobby Ed. Comedal (Cra. 46 # 54-14).</td>
+            <td class="quote">“¿Quieres tus medias a medida pero no sabes dónde quedamos o cómo es el proceso? Acompáñame.”</td>
+          </tr>
+          <tr>
+            <td><strong>06–18s</strong></td>
+            <td>Ascensor piso 15 → puerta Cons. 1501 → saludo cálido.</td>
+            <td class="quote">“Estamos en el Edificio Comedal, Consultorio 1501, en Medellín. Aquí te valoramos, te tomamos medidas y aquí mismo confeccionamos tu prenda.”</td>
+          </tr>
+          <tr>
+            <td><strong>18–36s</strong></td>
+            <td>Modelo en camilla; toma de contornos cB/cC con cinta métrica.</td>
+            <td class="quote">“La cita dura 15 minutos entre 8:00 a.m. y 12:00 m., cuando tus piernas están desinflamadas. ¿Estás fuera de Medellín? Lo hacemos paso a paso por videollamada o a domicilio.”</td>
+          </tr>
+          <tr>
+            <td><strong>36–50s</strong></td>
+            <td>Taller → entrega limpia de prenda empacada a la modelo.</td>
+            <td class="quote">“En 5 a 8 días hábiles estrenas tu prenda hecha a tu medida. Agenda tu cita hoy en elastimedias.com.”</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec-head">
+      <h2><span class="sec-num">04</span> Shotlist de las 10 Fotografías (F1–F10)</h2>
+      <span class="sec-note">Entregar en JPG alta resolución + WebP (&lt; 180 KB)</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4>F1–F5 · Modelo &amp; Catálogo Clínico (Fondo Limpio)</h4>
+        <ul style="padding-left:13px; font-size:7.6pt; color:var(--muted);">
+          <li><strong>F1 (Hero Web):</strong> Modelo sentada de lado en banco limpio con media rodilla abierta (espacio libre izquierdo).</li>
+          <li><strong>F2 (Faja Post-Op):</strong> Modelo de pie 3/4 en luz natural con Faja Short Tiro Alto.</li>
+          <li><strong>F3 (Outfit Docente):</strong> Modelo sentada cómoda con media preventiva de descanso.</li>
+          <li><strong>F4 ("Para tu mamá"):</strong> Plano cercano sereno descansando piernas en ambiente cálido.</li>
+          <li><strong>F5 (Catálogo Faltante):</strong> Media al muslo (liguero) limpia sobre fondo marfil neutro.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>F6–F10 · Órtesis, Comercial &amp; Proceso Real</h4>
+        <ul style="padding-left:13px; font-size:7.6pt; color:var(--muted);">
+          <li><strong>F6 (Catálogo Órtesis):</strong> Guante corto/largo y manopla en brazo sobre fondo neutro limpio.</li>
+          <li><strong>F7 (Línea Comercial):</strong> Calcetín preventivo + empaque limpio sobre superficie piedra/madera.</li>
+          <li><strong>F8 (Toma de Medidas):</strong> Manos midiendo tobillo <strong>cB</strong> y pantorrilla <strong>cC</strong> con cinta métrica en camilla.</li>
+          <li><strong>F9 (Macro Textil):</strong> Detalle extremo de Lycra Powernet 82/18 estirada + costura plana posterior.</li>
+          <li><strong>F10 (Autoridad):</strong> Retrato cercano de Experta (+20 años) y las 2 empleadas en Cons. 1501.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <span>Elastimedias Ltda. · V7, V8 y Shotlist 10 Fotos · Vortex Labs S.A.S.</span>
+    <span>Página 5 / 5</span>
+  </footer>
+</section>
+
+</body>
+</html>

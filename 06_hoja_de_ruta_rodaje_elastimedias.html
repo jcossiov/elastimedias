@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hoja de Ruta del Rodaje — Elastimedias — Vortex Labs S.A.S.</title>
+<style>
+  @page {
+    size: letter;
+    margin: 9mm 12mm 10mm 12mm;
+  }
+
+  :root {
+    --ivory: #FAF8F5;
+    --stone: #F3EFEA;
+    --ink: #0F172A;
+    --muted: #475569;
+    --subtle: #64748B;
+    --teal: #0F766E;
+    --teal-soft: #F0FDFA;
+    --accent: #C2410C;
+    --accent-soft: #FFF7ED;
+    --border: #E2DDD5;
+    --white: #FFFFFF;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Plus Jakarta Sans", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background: #ECEAE4;
+    line-height: 1.4;
+    font-size: 8.7pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 215.9mm;
+    min-height: 279.4mm;
+    margin: 16px auto;
+    background: var(--ivory);
+    padding: 10mm 13mm;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  @media print {
+    body {
+      background: var(--ivory);
+    }
+    .page {
+      width: auto;
+      height: 259mm;
+      min-height: 259mm;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+      page-break-after: always;
+    }
+    .page:last-child {
+      page-break-after: auto;
+    }
+  }
+
+  /* Editorial Header & Masthead */
+  .masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1.5px solid var(--ink);
+    padding-bottom: 7px;
+    margin-bottom: 11px;
+  }
+
+  .brand-lockup {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    white-space: nowrap;
+  }
+
+  .vrtx {
+    font-weight: 900;
+    font-size: 14.5pt;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+  }
+
+  .vrtx span {
+    color: #FF6600;
+  }
+
+  .brand-div {
+    color: var(--subtle);
+    font-size: 7.8pt;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    font-weight: 700;
+  }
+
+  .folio {
+    text-align: right;
+    font-size: 7.5pt;
+    color: var(--subtle);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .folio strong {
+    color: var(--ink);
+  }
+
+  /* Hero Editorial Banner */
+  .hero-editorial {
+    background: var(--stone);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 16px;
+    margin-bottom: 11px;
+  }
+
+  .eyebrow {
+    font-size: 7.2pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: var(--teal);
+    margin-bottom: 4px;
+  }
+
+  .hero-editorial h1 {
+    font-family: Georgia, "Cormorant Garamond", "Times New Roman", serif;
+    font-size: 20.5pt;
+    line-height: 1.08;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 5px;
+  }
+
+  .hero-editorial h1 em {
+    font-style: italic;
+    color: var(--teal);
+  }
+
+  .hero-lead {
+    font-size: 8.8pt;
+    color: var(--muted);
+    max-width: 97%;
+  }
+
+  .meta-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px solid var(--border);
+  }
+
+  .meta-item span {
+    display: block;
+    font-size: 6.6pt;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--subtle);
+    font-weight: 700;
+  }
+
+  .meta-item strong {
+    font-size: 8.1pt;
+    color: var(--ink);
+  }
+
+  /* Section Titles */
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 3px;
+    margin: 10px 0 7px 0;
+  }
+
+  .sec-head h2 {
+    font-size: 9.8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--ink);
+    font-weight: 800;
+  }
+
+  .sec-num {
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: var(--teal);
+    font-size: 10pt;
+    margin-right: 5px;
+  }
+
+  .sec-note {
+    font-size: 7.3pt;
+    color: var(--subtle);
+    font-weight: 600;
+  }
+
+  /* Grids & Cards */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 9px;
+  }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 11px;
+  }
+
+  .card.stone {
+    background: var(--stone);
+  }
+
+  .card.teal {
+    background: var(--teal-soft);
+    border-color: #99F6E4;
+  }
+
+  .card.warn {
+    background: var(--accent-soft);
+    border-color: #FED7AA;
+  }
+
+  .card h3 {
+    font-size: 8.2pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--ink);
+    margin-bottom: 4px;
+    font-weight: 800;
+  }
+
+  .card.teal h3 {
+    color: var(--teal);
+  }
+
+  .card.warn h3 {
+    color: var(--accent);
+  }
+
+  ul.clean, ol.clean {
+    padding-left: 13px;
+    font-size: 7.9pt;
+    color: var(--muted);
+  }
+
+  ul.clean li, ol.clean li {
+    margin-bottom: 2.5px;
+  }
+
+  ul.clean li strong, ol.clean li strong {
+    color: var(--ink);
+  }
+
+  /* Tables */
+  .table-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.8pt;
+    text-align: left;
+  }
+
+  thead th {
+    background: var(--stone);
+    color: var(--ink);
+    font-size: 6.9pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 5.5px 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  tbody td {
+    padding: 5px 8px;
+    border-bottom: 1px solid #EFECE6;
+    vertical-align: top;
+    color: var(--muted);
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  tbody td strong {
+    color: var(--ink);
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 6.8pt;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .b-teal { background: #CCFBF1; color: #115E59; }
+  .b-ink { background: #E2E8F0; color: #0F172A; }
+  .b-orange { background: #FFEDD5; color: #9A3412; }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 7.8pt;
+    color: var(--muted);
+    margin-bottom: 3.5px;
+  }
+
+  .box {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border: 1.2px solid var(--teal);
+    border-radius: 2px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    background: var(--white);
+  }
+
+  .page-footer {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.2pt;
+    color: var(--subtle);
+  }
+
+  .sig-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 8px;
+  }
+
+  .sig-line {
+    border-top: 1.2px solid var(--ink);
+    padding-top: 5px;
+    font-size: 7.6pt;
+    color: var(--muted);
+  }
+
+  .sig-line strong {
+    color: var(--ink);
+    display: block;
+    font-size: 8pt;
+  }
+
+  .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 7.3pt;
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================================================================= -->
+<!-- PÁGINA 1: PORTADA EDITORIAL, CALL SHEET DE ELENCO Y REGLAS DE SET        -->
+<!-- ======================================================================= -->
+<section class="page">
+  <div>
+    <header class="masthead">
+      <div class="brand-lockup">
+        <div class="vrtx">VRT<span>X</span></div>
+        <div class="brand-div">Vortex Labs S.A.S. &times; Elastimedias Ltda.</div>
+      </div>
+      <div class="folio">
+        <strong>HOJA DE RUTA DEL RODAJE</strong><br>
+        Contrato VRTX-2026-ELASTI-01 · Página 1 / 4
+      </div>
+    </header>
+
+    <div class="hero-editorial">
+      <div class="eyebrow">Production Call Sheet &amp; Logistics Blueprint</div>
+      <h1>Hoja de Ruta de Rodaje: <em>Cero Vacíos Logísticos</em></h1>
+      <p class="hero-lead">
+        Plan operativo integral para ejecutar en <strong>una sola jornada continua de 5 horas y 45 minutos</strong> la captura completa de <strong>8 videos estratégicos</strong> (Web, Documental, Ads, Tour e Institucional) y <strong>10 fotografías clínicas</strong>, garantizando puntualidad del elenco, continuidad estética y respaldo de datos.
+      </p>
+      <div class="meta-strip">
+        <div class="meta-item">
+          <span>Locación Única</span>
+          <strong>Ed. Comedal · Cra. 46 # 54-14, Cons. 1501</strong>
+        </div>
+        <div class="meta-item">
+          <span>Ventana Operativa</span>
+          <strong>1 Tarde · 12:30 p.m. a 6:15 p.m.</strong>
+        </div>
+        <div class="meta-item">
+          <span>Entregables de Campo</span>
+          <strong>8 Videos (V1–V8) + 10 Fotos (F1–F10)</strong>
+        </div>
+        <div class="meta-item">
+          <span>Estética Rectora</span>
+          <strong>Bauerfeind · Juzo · Marena Recovery</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <h2><span class="sec-num">01</span> Citación Escalonada del Equipo (Call Times)</h2>
+      <span class="sec-note">Evita tiempos muertos y esperas innecesarias en consultorio</span>
+    </div>
+
+    <div class="table-box">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:15%">Citación</th>
+            <th style="width:24%">Rol / Persona</th>
+            <th style="width:39%">Responsabilidad Exacta en Set</th>
+            <th style="width:22%">Salida Estimada</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>12:30 p.m.</strong></td>
+            <td><strong>Dirección &amp; Producción</strong><br>Jesús Cossio (VRTX)</td>
+            <td>Recepción de equipo, verificación de permisos Ed. Comedal, firma de autorizaciones, guía de preguntas del documental (V2) y control de cronograma.</td>
+            <td><strong>6:15 p.m.</strong> (tras backup)</td>
+          </tr>
+          <tr>
+            <td><strong>12:30 p.m.</strong></td>
+            <td><strong>Filmmaker + Equipos</strong><br>Cámara, luces, micrófonos</td>
+            <td>Armado de Set A (Documental) y Set B (Camilla), balance de luz 5600K, pruebas de solapero/boom, rodaje V1–V8 + F1–F10 y doble backup SD.</td>
+            <td><strong>6:15 p.m.</strong> (tras backup)</td>
+          </tr>
+          <tr>
+            <td><strong>1:15 p.m.</strong></td>
+            <td><strong>Experta (+20 años)</strong><br>Doña Nora / Confeccionista</td>
+            <td>Llega lista con vestuario limpio. Graba entrevista documental (V2, 7 preguntas), video institucional B2B (V7) y retrato de autoridad (F10).</td>
+            <td><strong>2:45 p.m.</strong> (libre tras F10)</td>
+          </tr>
+          <tr>
+            <td><strong>1:15 p.m.</strong></td>
+            <td><strong>Empleada #2</strong><br>Asesora Consultorio/Taller</td>
+            <td>Apoyo en Set A, guía en cámara para Tour Ed. Comedal y Toma de Medidas (V8), manos en cinta métrica (F8) y confección en taller (V1, F9).</td>
+            <td><strong>4:40 p.m.</strong> (tras V4/F8)</td>
+          </tr>
+          <tr>
+            <td><strong>2:30 p.m.</strong></td>
+            <td><strong>Modelo (~40–45 años)</strong><br>Talento principal</td>
+            <td>Firma autorización de imagen al llegar, cambia a Outfit #2 y entra directo a camilla/toma de medidas (V8), Paneo Web (V1), Ads (V3–V6) y Fotos (F1–F5).</td>
+            <td><strong>5:45 p.m.</strong> (tras F1–F7)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec-head">
+      <h2><span class="sec-num">02</span> Reglas Innegociables de Operación y Cumplimiento en Set</h2>
+      <span class="sec-note">Seguridad jurídica, clínica y sonora</span>
+    </div>
+
+    <div class="grid-3">
+      <div class="card teal">
+        <h3>Ley 1581 de 2012 (Privacidad)</h3>
+        <ul class="clean">
+          <li><strong>Cero datos reales:</strong> Retirar del escritorio carpetas médicas, recibos o pantallas con nombres/cédulas de pacientes reales.</li>
+          <li><strong>Fórmula de utilería:</strong> Usar una fórmula médica de muestra impresa sin datos personales identificables.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Cero Marcas de Piel Pre-Toma</h3>
+        <ul class="clean">
+          <li>La modelo debe llegar <strong>con ropa holgada</strong> (sin elásticos apretados ni medias previas) y <strong>sin crema corporal/aceite</strong> para que la Lycra Powernet deslice sin brillos artificiales.</li>
+          <li>Uñas limpias en tonos neutros o naturales.</li>
+        </ul>
+      </div>
+      <div class="card warn">
+        <h3>Control Acústico &amp; Orden</h3>
+        <ul class="clean">
+          <li>En <strong>V2, V7 y V8</strong>: cerrar puerta del consultorio, silenciar celulares en modo avión y <strong>apagar ventiladores/extractores</strong>.</li>
+          <li>Ocultar botellas, bolsos, cables y cajas de inventario del fondo antes de grabar.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <span>Elastimedias Ltda. · Edificio Comedal Cons. 1501 · Medellín, Colombia</span>
+    <span>Hoja de Ruta de Rodaje · Vortex Labs S.A.S. (NIT 902.104.421-7)</span>
+  </footer>
+</section>
+
+<!-- ======================================================================= -->
+<!-- PÁGINA 2: PRE-PRODUCCIÓN T-48H / T-24H, EQUIPOS, PRENDAS Y VESTUARIO     -->
+<!-- ======================================================================= -->
+<section class="page">
+  <div>
+    <header class="masthead">
+      <div class="brand-lockup">
+        <div class="vrtx">VRT<span>X</span></div>
+        <div class="brand-div">Pre-Producción · Cero Imprevistos</div>
+      </div>
+      <div class="folio">
+        <strong>HOJA DE RUTA DEL RODAJE</strong><br>
+        Checklist Pre-Set &amp; Utilería · Página 2 / 4
+      </div>
+    </header>
+
+    <div class="sec-head">
+      <h2><span class="sec-num">03</span> Línea de Tiempo Pre-Rodaje (T-48h y T-24h)</h2>
+      <span class="sec-note">Validar antes de salir hacia el Edificio Comedal</span>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 12px;">
+      <div class="card">
+        <h3>48 Horas Antes (T-48h)</h3>
+        <div class="check-item"><span class="box"></span><span><strong>Permiso Edificio Comedal:</strong> Confirmar en administración/portería el ingreso del filmmaker con luces/trípode y autorización para grabar 15 min en lobby/ascensor (V8).</span></div>
+        <div class="check-item"><span class="box"></span><span><strong>Alistamiento de Prendas:</strong> Seleccionar, planchar al vapor (sin brillar) y etiquetar en bolsas limpias todas las prendas de la lista clínica.</span></div>
+        <div class="check-item"><span class="box"></span><span><strong>Briefing a la Experta:</strong> Enviar las 7 preguntas del Documental (V2) para que las lea en voz alta, <strong>sin memorizar texto</strong>.</span></div>
+      </div>
+      <div class="card">
+        <h3>24 Horas Antes (T-24h)</h3>
+        <div class="check-item"><span class="box"></span><span><strong>Carga al 100%:</strong> Baterías de cámara, gimbal, 2 emisores solapero, receptor, grabadora/boom y luces LED.</span></div>
+        <div class="check-item"><span class="box"></span><span><strong>Almacenamiento y Backup:</strong> Formatear 2 tarjetas SD (128 GB V60/V90) y alistar portátil + disco SSD externo (mín. 250 GB libres).</span></div>
+        <div class="check-item"><span class="box"></span><span><strong>Recordatorio Modelo:</strong> Confirmar citación <strong>2:30 p.m.</strong>, los 3 cambios de vestuario, cero cremas en piernas y ropa interior color piel sin costuras.</span></div>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <h2><span class="sec-num">04</span> Inventario Obligatorio: Equipos, Prendas Clínicas y Vestuario</h2>
+      <span class="sec-note">Revisar punto por punto al empacar</span>
+    </div>
+
+    <div class="table-box">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:24%">Categoría</th>
+            <th style="width:48%">Ítems Exactos Requeridos en Set</th>
+            <th style="width:28%">Videos / Fotos Asociados</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Cámara, Óptica &amp; Estabilización</strong></td>
+            <td>Cámara principal 4K (35mm f/1.8 o 24-70mm para paneo/tour + 50mm f/1.8 para documental y macro textil), trípode fluido, gimbal calibrado y placa rápida para cambio rápido horizontal/vertical.</td>
+            <td>V1, V2, V7 (16:9) · V3–V6, V8 (9:16) · F1–F10</td>
+          </tr>
+          <tr>
+            <td><strong>Iluminación &amp; Energía</strong></td>
+            <td>2 luces LED bicolor (5600K) + softbox/octabox grande a 45° + difusor/rebote blanco 5-en-1 + extensión eléctrica de 5 metros + regleta múltiple + cinta gaffer.</td>
+            <td>Todo el set en Cons. 1501 y Taller</td>
+          </tr>
+          <tr>
+            <td><strong>Audio Profesional</strong></td>
+            <td>2 micrófonos solaperos inalámbricos (Experta + Empleada #2 / Modelo) + micrófono boom/direccional de respaldo + audífonos de monitoreo en vivo.</td>
+            <td>V2 (Documental), V7 (B2B), V8 (Tour), V3–V6</td>
+          </tr>
+          <tr>
+            <td><strong>Prendas Clínicas (Limpias)</strong></td>
+            <td>1) Medias hasta la rodilla (puntera abierta), 2) Media al muslo (liguero), 3) Media pantalón, 4) Faja short con cargaderas tiro alto, 5) Media pantalón tipo faja, 6) Guante corto + Manopla, 7) Calcetín comercial + empaque limpio, 8) Media genérica de contraste.</td>
+            <td>V1, V3, V4, V5, V6, V7, V8 + F1–F7</td>
+          </tr>
+          <tr>
+            <td><strong>Props &amp; Papelería Legal</strong></td>
+            <td>Cinta métrica flexible nueva, retazo grande de Lycra Powernet 82/18 sin cortar, sábana/papel camilla blanco impecable, fórmula médica ficticia limpia, <strong>2 contratos de uso de imagen impresos</strong> + esfero.</td>
+            <td>V1, V2, V4, V8 + F8, F9 + Firma legal</td>
+          </tr>
+          <tr>
+            <td><strong>Vestuario Talento</strong></td>
+            <td><strong>Experta &amp; Empleada #2:</strong> Bata/blusa clínica hueso o teal sin rayas finas. <strong>Modelo (3 outfits):</strong> (1) Blusa + pantalón/falda oficina docente; (2) Top neutro piel/beige sin tirantes gruesos; (3) Ropa cómoda hogar cálida.</td>
+            <td>V2, V7, V8 + V3–V6 + F1–F5, F10</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card stone">
+      <h3>Paleta de Dirección de Arte &amp; Continuidad Visual (Marena + Bauerfeind)</h3>
+      <ul class="clean">
+        <li><strong>Temperatura de color fija:</strong> Bloquear balance de blancos manual en cámara a <strong>5200K–5600K</strong> (apagar bombillos amarillos de techo si mezclan color sobre la piel y la tela Lycra Powernet).</li>
+        <li><strong>Fondeo limpio:</strong> Pared neutra marfil o beige en Consultorio 1501; camilla vestida en blanco/hueso liso sin arrugas ni estampados médicos viejos.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <span>Elastimedias Ltda. · Pre-Producción &amp; Inventario de Set</span>
+    <span>Página 2 / 4</span>
+  </footer>
+</section>
+
+<!-- ======================================================================= -->
+<!-- PÁGINA 3: CRONOGRAMA MINUTO A MINUTO EN SET (SIN TIEMPOS MUERTOS)        -->
+<!-- ======================================================================= -->
+<section class="page">
+  <div>
+    <header class="masthead">
+      <div class="brand-lockup">
+        <div class="vrtx">VRT<span>X</span></div>
+        <div class="brand-div">Plan de Rodaje Minuto a Minuto</div>
+      </div>
+      <div class="folio">
+        <strong>HOJA DE RUTA DEL RODAJE</strong><br>
+        Edificio Comedal · Página 3 / 4
+      </div>
+    </header>
+
+    <div class="sec-head">
+      <h2><span class="sec-num">05</span> Cronograma Operativo de la Jornada (12:30 p.m. – 6:15 p.m.)</h2>
+      <span class="sec-note">Ordenado por iluminación, vestuario y disponibilidad del elenco</span>
+    </div>
+
+    <div class="table-box">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:14%">Horario</th>
+            <th style="width:18%">Bloque / Zona</th>
+            <th style="width:46%">Secuencia Exacta de Tomas y Entregables</th>
+            <th style="width:22%">Responsables</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>12:30 – 1:15</strong><br><span class="mono">(45 min)</span></td>
+            <td><strong>Bloque 0</strong><br>Montaje &amp; Scouting</td>
+            <td>Despejar Consultorio 1501 (cajas, cables, papeles con datos Ley 1581). Instalar luz principal 45° + contra en Set A (silla entrevista Experta). Probar solaperos y boom; calibrar balance 5600K.</td>
+            <td>Filmmaker + Productor</td>
+          </tr>
+          <tr>
+            <td><strong>1:15 – 2:10</strong><br><span class="mono">(55 min)</span></td>
+            <td><strong>Bloque 1A</strong><br>Set A · Entrevista</td>
+            <td><strong>V2 (Documental):</strong> Lanzar las 7 preguntas estilo documental a la Experta (+20 años). Grabar respuestas completas con 2s de silencio al inicio y final. Hacer 2ª pasada rápida de manos/gestos con la prenda en mano.</td>
+            <td>Experta + Productor + Filmmaker</td>
+          </tr>
+          <tr>
+            <td><strong>2:10 – 2:45</strong><br><span class="mono">(35 min)</span></td>
+            <td><strong>Bloque 1B</strong><br>B2B &amp; Autoridad</td>
+            <td><strong>V7 (Institucional LinkedIn/B2B):</strong> 3 bloques directos a cámara de la Experta (<strong>16:9</strong> y <strong>9:16</strong> encuadre seguro).<br><strong>F10 (Foto Autoridad):</strong> Retrato de la Experta y las 2 empleadas juntas en Cons. 1501. <em>(2:45 p.m.: Experta queda libre si desea).</em></td>
+            <td>Experta + Empleada #2 + Filmmaker</td>
+          </tr>
+          <tr>
+            <td><strong>2:30 – 2:45</strong><br><span class="mono">(En paralelo)</span></td>
+            <td><strong>Recepción Modelo</strong><br>Vestier limpio</td>
+            <td><strong>2:30 p.m. llega Modelo:</strong> Firma autorización de uso de imagen, revisa uñas y se coloca Outfit #2 (top neutro + Faja Short / Media Rodilla).</td>
+            <td>Productor + Modelo</td>
+          </tr>
+          <tr>
+            <td><strong>2:45 – 3:25</strong><br><span class="mono">(40 min)</span></td>
+            <td><strong>Bloque 2</strong><br>Lobby Comedal &amp; Taller</td>
+            <td><strong>V8 Parte 1 (Tour Comedal):</strong> Empleada #2 entrando por Cra. 46 # 54-14, ascensor y abriendo Cons. 1501.<br><strong>B-roll V1 (Paneo Taller) + F9 (Macro Textil):</strong> Manos cortando Lycra Powernet 82/18, máquina cosiendo costura plana posterior y macro estiramiento de tela.</td>
+            <td>Empleada #2 + Filmmaker</td>
+          </tr>
+          <tr>
+            <td><strong>3:25 – 4:35</strong><br><span class="mono">(70 min)</span></td>
+            <td><strong>Bloque 3</strong><br>Set B · Camilla &amp; Clínico</td>
+            <td><strong>V8 Parte 2 + F8:</strong> Empleada #2 tomando contornos <strong>cB / cC</strong> a la Modelo en camilla con cinta métrica.<br><strong>V1 (Paneo Web 16:9):</strong> Toma 1 (medidas) y Toma 4 (modelo caminando cómoda).<br><strong>V4 (Ad Droguería vs. Medida):</strong> Estiramiento de tela + puntera abierta.<br><strong>V5 (Ad Post-Op Faja):</strong> Modelo sentada y de pie con Faja Short / Media Pantalón Tipo Faja.<br><strong>F5 &amp; F6 (Catálogo):</strong> Media al muslo (liguero) + Guante/Manopla sobre fondo neutro.</td>
+            <td>Modelo + Empleada #2 + Filmmaker</td>
+          </tr>
+          <tr>
+            <td><strong>4:35 – 5:40</strong><br><span class="mono">(65 min)</span></td>
+            <td><strong>Bloque 4</strong><br>Outfits #1 y #3 + Fotos</td>
+            <td>Cambio a Outfit #1 (Docente): <strong>V3 (Ad Piernas como plomo / Bold)</strong> + <strong>F3</strong> + <strong>F7 (Línea Comercial)</strong>.<br>Cambio a Outfit #3 (Hogar): <strong>V6 (Ad "Para tu mamá")</strong> + <strong>F4</strong>.<br>Cierre editorial: <strong>F1 (Hero Portada sentada)</strong> + <strong>F2 (Faja Post-Op 3/4)</strong>.</td>
+            <td>Modelo + Filmmaker + Productor</td>
+          </tr>
+          <tr>
+            <td><strong>5:40 – 6:15</strong><br><span class="mono">(35 min)</span></td>
+            <td><strong>Bloque 5</strong><br>QA, Backup &amp; Cierre</td>
+            <td>Revisar audio de V2/V7/V8 y foco de F1–F10 antes de apagar luces. Volcado completo de tarjetas SD a Laptop + SSD externo (verificar peso y reproducción). Dejar consultorio limpio y ordenado.</td>
+            <td>Todo el equipo</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="card teal">
+        <h3>Regla de Oro para No Repetir Montajes</h3>
+        <p style="font-size:8.4pt; color:var(--muted);">
+          <strong>Se graba por set y por vestuario, no en orden numérico V1→V8.</strong> Primero todo lo hablado en silla (V2 + V7), luego todo lo de exterior/taller sin modelo (V8 entrada + V1 taller), luego todo lo clínico en camilla con Outfit #2, y al final los cambios de ropa docente/hogar.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Control de Zonas Seguras en Cámara</h3>
+        <p style="font-size:8.4pt; color:var(--muted);">
+          Activar guías en el monitor para encuadrar <strong>9:16 (Reels/TikTok)</strong> dejando libre el 15% superior, el 22% inferior (subtítulos/CTA) y el 15% derecho (íconos de interacción). En <strong>V1 (16:9 web)</strong> dejar aire visual limpio a la izquierda.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <span>Elastimedias Ltda. · Cronograma Operativo sin Tiempos Muertos</span>
+    <span>Página 3 / 4</span>
+  </footer>
+</section>
+
+<!-- ======================================================================= -->
+<!-- PÁGINA 4: MATRIZ TÉCNICA, CONTINGENCIAS, CHECKLIST DE CIERRE Y FIRMAS   -->
+<!-- ======================================================================= -->
+<section class="page">
+  <div>
+    <header class="masthead">
+      <div class="brand-lockup">
+        <div class="vrtx">VRT<span>X</span></div>
+        <div class="brand-div">Especificaciones de Entrega &amp; Contingencias</div>
+      </div>
+      <div class="folio">
+        <strong>HOJA DE RUTA DEL RODAJE</strong><br>
+        Control de Calidad &amp; Cierre · Página 4 / 4
+      </div>
+    </header>
+
+    <div class="sec-head">
+      <h2><span class="sec-num">06</span> Especificaciones Técnicas de Postproducción y Entrega</h2>
+      <span class="sec-note">Para compatibilidad exacta con web, Meta Ads, TikTok y LinkedIn</span>
+    </div>
+
+    <div class="table-box">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:24%">Activo</th>
+            <th style="width:26%">Resolución &amp; Aspecto</th>
+            <th style="width:50%">Requisitos Técnicos de Entrega</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>V1 · Paneo Web</strong></td>
+            <td><span class="badge b-teal">16:9</span> <span class="mono">1920×1080</span></td>
+            <td>MP4 (H.264) sin audio (o pista muda), duración 25–30s en corte fluido, <strong>peso objetivo &lt; 8 MB</strong> para cargar en <span class="mono">/videos/elastimedias-paneo.mp4</span> + 1 frame poster JPG.</td>
+          </tr>
+          <tr>
+            <td><strong>V2 · Documental + V7 B2B</strong></td>
+            <td><span class="badge b-teal">16:9</span> + <span class="badge b-ink">3 cortes 9:16</span></td>
+            <td>Audio normalizado a <strong>-14 LUFS</strong> (voz protagonista sobre música ambiental suave), corrección de color cálida natural (#FAF8F5) y entrega de versión con subtítulos limpios + versión limpia sin textos.</td>
+          </tr>
+          <tr>
+            <td><strong>V3–V6 &amp; V8 · Reels / Ads</strong></td>
+            <td><span class="badge b-orange">9:16</span> <span class="mono">1080×1920</span></td>
+            <td>30 fps, cortes dinámicos cada 2.5–3.5s, subtítulos grandes legibles en zona segura central y gancho visual/verbal obligatorio en los primeros <strong>0–3 segundos</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>F1–F10 · 10 Fotografías</strong></td>
+            <td><span class="badge b-ink">4:5</span> y <span class="badge b-teal">16:9</span></td>
+            <td>Revelado limpio con color real de prenda (sin filtros naranjas ni piel artificial). Entregar paquete Alta Resolución (<span class="mono">3000px JPG</span> para pauta) + paquete Web (<span class="mono">.webp &lt; 180 KB</span>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec-head">
+      <h2><span class="sec-num">07</span> Matriz de Contingencias ("Plan B" en Vivo)</h2>
+      <span class="sec-note">Respuestas inmediatas ante cualquier eventualidad</span>
+    </div>
+
+    <div class="table-box">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:30%">Riesgo Potencial</th>
+            <th style="width:70%">Acción Inmediata Sin Detener el Rodaje</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Falla de micrófono solapero o ruido de calle en Cons. 1501</strong></td>
+            <td>Usar audio de respaldo del micrófono boom direccional; para tomas B-roll o V3–V6 grabar voz en off limpia en rincón con cortina/tela textil como amortiguador acústico.</td>
+          </tr>
+          <tr>
+            <td><strong>Demora de la Modelo (&gt; 20 min)</strong></td>
+            <td>Invertir Bloque 2 y Bloque 3: grabar primero V8 exterior/lobby, B-roll de taller (V1) y F9 (macro Lycra Powernet) para no perder ni un minuto de set.</td>
+          </tr>
+          <tr>
+            <td><strong>Lluvia o congestión en fachada Ed. Comedal (V8)</strong></td>
+            <td>Grabar la apertura de V8 en el directorio/lobby cubierto del Edificio Comedal mostrando el letrero del consultorio y el ascenso al piso 15.</td>
+          </tr>
+          <tr>
+            <td><strong>Poca luz natural por tarde nublada en Medellín</strong></td>
+            <td>Compensar con LED principal 5600K a 60–75% a través del softbox a 45° + luz de contra cálida en 3800K para mantener calidez editorial sin grano digital.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec-head">
+      <h2><span class="sec-num">08</span> Checklist Final de Cierre ("No Nos Vamos Sin Esto")</h2>
+      <span class="sec-note">Verificar a las 5:45 p.m. antes de desmontar luces</span>
+    </div>
+
+    <div class="card teal" style="margin-bottom: 10px;">
+      <div class="grid-2">
+        <div>
+          <div class="check-item"><span class="box"></span><span>Contratos de uso de imagen firmados por Modelo y Empleadas.</span></div>
+          <div class="check-item"><span class="box"></span><span>Audio verificado con audífonos en las 7 respuestas de V2 y en V7/V8.</span></div>
+          <div class="check-item"><span class="box"></span><span>Toma de paneo V1 completa (4 pasos) sin trepidación y en 16:9 limpio.</span></div>
+        </div>
+        <div>
+          <div class="check-item"><span class="box"></span><span>Las 10 fotos (F1–F10) revisadas al 100% de zoom en pantalla (foco en ojos y tejido).</span></div>
+          <div class="check-item"><span class="box"></span><span>Doble copia de seguridad verificada (SD + Disco SSD portátil) antes de formatear nada.</span></div>
+          <div class="check-item"><span class="box"></span><span>Consultorio 1501, camilla y taller entregados en perfecto orden.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sig-grid">
+      <div class="sig-line">
+        <div style="height:24px"></div>
+        <strong>JESÚS DAVID COSSIO VERGARA</strong>
+        Director de Producción · Vortex Labs S.A.S. (NIT 902.104.421-7)
+      </div>
+      <div class="sig-line">
+        <div style="height:24px"></div>
+        <strong>APROBACIÓN ELASTIMEDIAS LTDA.</strong>
+        Gerencia / Dirección · Edificio Comedal Cons. 1501
+      </div>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <span>Elastimedias Ltda. · Hoja de Ruta del Rodaje v1.0</span>
+    <span>Página 4 / 4 · Documento de Producción</span>
+  </footer>
+</section>
+
+</body>
+</html>
