@@ -133,12 +133,12 @@ export function CartCheckoutModal({
     <dialog
       ref={dialogRef}
       aria-labelledby={titleId}
-      className="m-auto w-full max-w-xl rounded-2xl border border-slate-200 bg-white p-0 shadow-2xl open:block"
+      className="em-modal m-auto w-[calc(100vw-1.5rem)] max-w-xl rounded-3xl p-0 shadow-2xl open:block"
     >
-      <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-6 py-4">
+      <div className="em-card-soft em-divider flex items-center justify-between border-x-0 border-t-0 px-6 py-4">
         <div className="flex items-center gap-2.5">
-          <ShoppingBag className="h-5 w-5 text-teal-700" />
-          <h1 id={titleId} className="text-lg font-bold text-slate-900">
+          <ShoppingBag className="em-accent h-5 w-5" />
+          <h1 id={titleId} className="em-heading text-xl">
             Tu Carrito — Pago Seguro Bold
           </h1>
         </div>
@@ -146,7 +146,7 @@ export function CartCheckoutModal({
           type="button"
           onClick={() => dialogRef.current?.close()}
           aria-label="Cerrar carrito"
-          className="rounded-lg p-2 text-slate-500 hover:bg-slate-200 hover:text-slate-800"
+          className="em-muted rounded-full p-2 transition hover:bg-[var(--em-tag-bg)] hover:text-[var(--em-ink)]"
         >
           <X className="h-5 w-5" />
         </button>
@@ -155,13 +155,13 @@ export function CartCheckoutModal({
       <div className="max-h-[78vh] overflow-y-auto p-6">
         {checkoutDone ? (
           <div className="space-y-4 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-teal-100 text-teal-700">
+            <div className="em-tag mx-auto flex h-12 w-12 items-center justify-center rounded-full">
               <CreditCard className="h-6 w-6" />
             </div>
-            <h2 className="text-xl font-bold text-slate-900">
+            <h2 className="em-heading text-2xl">
               Pedido {checkoutDone.codigo_pedido} listo para pagar
             </h2>
-            <p className="text-sm text-slate-600">
+            <p className="em-muted text-sm leading-relaxed">
               {checkoutDone.modo === "sandbox"
                 ? "Modo Sandbox activo: haz clic en el botón para simular la pasarela Bold y verificar la confirmación."
                 : "Haz clic abajo para completar tu pago de forma segura con Bold (PSE, Nequi, tarjetas)."}
@@ -169,7 +169,7 @@ export function CartCheckoutModal({
             <div className="flex flex-col gap-3 pt-2">
               <a
                 href={checkoutDone.link_pago_url}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800"
+                className="em-btn-action inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
               >
                 Ir a Pagar con Bold
               </a>
@@ -177,7 +177,7 @@ export function CartCheckoutModal({
                 href={checkoutDone.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-emerald-600 px-5 py-3 text-sm font-semibold text-emerald-700 hover:bg-emerald-50"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-emerald-600/50 px-5 py-3 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-600 hover:text-white dark:border-emerald-400/40 dark:text-emerald-300"
               >
                 Enviar copia del pedido por WhatsApp
               </a>
@@ -185,25 +185,25 @@ export function CartCheckoutModal({
           </div>
         ) : items.length === 0 ? (
           <div className="py-10 text-center">
-            <p className="text-slate-600">Tu carrito está vacío.</p>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="em-ink font-medium">Tu carrito está vacío.</p>
+            <p className="em-muted mt-1 text-sm">
               Agrega productos de nuestra Línea Comercial por Talla para pagar en línea con Bold.
             </p>
           </div>
         ) : (
           <form onSubmit={handleCheckout} className="space-y-4">
-            <ul className="divide-y divide-slate-200 rounded-xl border border-slate-200">
+            <ul className="em-card-soft divide-y divide-[var(--em-border)] rounded-xl">
               {items.map((item) => (
                 <li
                   key={`${item.producto.id}-${item.talla}`}
                   className="flex items-center justify-between gap-3 p-3.5"
                 >
                   <div>
-                    <p className="text-sm font-semibold text-slate-900">
+                    <p className="em-ink text-sm font-semibold">
                       {item.producto.nombre}
                     </p>
-                    <p className="text-xs text-slate-600">
-                      Talla: <strong>{item.talla}</strong> · Cant: {item.cantidad} ·{" "}
+                    <p className="em-muted text-xs">
+                      Talla: <strong className="em-ink">{item.talla}</strong> · Cant: {item.cantidad} ·{" "}
                       {formatCOP(item.producto.precio_cop * item.cantidad)}
                     </p>
                   </div>
@@ -211,7 +211,7 @@ export function CartCheckoutModal({
                     type="button"
                     onClick={() => onRemoveItem(item.producto.id, item.talla)}
                     aria-label={`Quitar ${item.producto.nombre} talla ${item.talla}`}
-                    className="rounded-lg p-2 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                    className="em-muted rounded-lg p-2 transition hover:bg-red-500/15 hover:text-red-500"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -219,9 +219,9 @@ export function CartCheckoutModal({
               ))}
             </ul>
 
-            <div className="flex items-center justify-between rounded-xl bg-slate-100 px-4 py-3">
-              <span className="text-sm font-semibold text-slate-700">Total a pagar</span>
-              <span className="text-lg font-extrabold text-slate-900">
+            <div className="em-tag flex items-center justify-between rounded-xl px-4 py-3">
+              <span className="text-sm font-semibold">Total a pagar</span>
+              <span className="font-display text-xl font-medium">
                 {formatCOP(totalCop)}
               </span>
             </div>
@@ -229,14 +229,14 @@ export function CartCheckoutModal({
             {errorMsg && (
               <div
                 role="alert"
-                className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+                className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-700 dark:text-red-300"
               >
                 {errorMsg}
               </div>
             )}
 
             <div>
-              <label htmlFor="c-nombre" className="mb-1 block text-sm font-medium text-slate-800">
+              <label htmlFor="c-nombre" className="em-ink mb-1 block text-sm font-medium">
                 Nombre completo <span aria-hidden="true">*</span>
               </label>
               <input
@@ -247,13 +247,13 @@ export function CartCheckoutModal({
                 autoComplete="name"
                 value={nombre}
                 onChange={(e) => setNombre(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5"
+                className="em-input w-full rounded-xl px-3.5 py-2.5"
               />
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="c-tel" className="mb-1 block text-sm font-medium text-slate-800">
+                <label htmlFor="c-tel" className="em-ink mb-1 block text-sm font-medium">
                   Teléfono / WhatsApp <span aria-hidden="true">*</span>
                 </label>
                 <input
@@ -265,11 +265,11 @@ export function CartCheckoutModal({
                   autoComplete="tel"
                   value={telefono}
                   onChange={(e) => setTelefono(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5"
+                  className="em-input w-full rounded-xl px-3.5 py-2.5"
                 />
               </div>
               <div>
-                <label htmlFor="c-email" className="mb-1 block text-sm font-medium text-slate-800">
+                <label htmlFor="c-email" className="em-ink mb-1 block text-sm font-medium">
                   Correo para recibo
                 </label>
                 <input
@@ -282,14 +282,14 @@ export function CartCheckoutModal({
                   spellCheck={false}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5"
+                  className="em-input w-full rounded-xl px-3.5 py-2.5"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="c-dir" className="mb-1 block text-sm font-medium text-slate-800">
-                Dirección de entrega (o indica "Recoger en Ed. Comedal") <span aria-hidden="true">*</span>
+              <label htmlFor="c-dir" className="em-ink mb-1 block text-sm font-medium">
+                Dirección de entrega (o indica &ldquo;Recoger en Ed. Comedal&rdquo;) <span aria-hidden="true">*</span>
               </label>
               <textarea
                 id="c-dir"
@@ -299,11 +299,11 @@ export function CartCheckoutModal({
                 autoComplete="street-address"
                 value={direccion}
                 onChange={(e) => setDireccion(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5"
+                className="em-input w-full rounded-xl px-3.5 py-2.5"
               />
             </div>
 
-            <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+            <div className="em-card-soft flex items-start gap-3 rounded-xl p-3">
               <input
                 id="c-ley1581"
                 name="consentimiento"
@@ -311,18 +311,18 @@ export function CartCheckoutModal({
                 checked={consentimiento}
                 onChange={(e) => setConsentimiento(e.target.checked)}
                 aria-invalid={!consentimiento && Boolean(errorMsg)}
-                className="mt-1 h-5 w-5 shrink-0 accent-teal-600"
+                className="mt-1 h-5 w-5 shrink-0 accent-[#1f5f73] dark:accent-[#a9cdd9]"
                 required
               />
-              <label htmlFor="c-ley1581" className="text-xs leading-relaxed text-slate-700">
-                Autorizo el tratamiento de mis datos personales por <strong>Elastimedias Ltda.</strong> para procesar mi compra y despacho (<strong>Ley 1581 de 2012</strong>).
+              <label htmlFor="c-ley1581" className="em-muted text-xs leading-relaxed">
+                Autorizo el tratamiento de mis datos personales por <strong className="em-ink">Elastimedias Ltda.</strong> para procesar mi compra y despacho (<strong className="em-ink">Ley 1581 de 2012</strong>).
               </label>
             </div>
 
             <button
               type="submit"
               disabled={submitting}
-              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-teal-700 px-6 py-3 text-sm font-bold text-white hover:bg-teal-800 disabled:opacity-60"
+              className="em-btn-action flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold"
             >
               <CreditCard className="h-4 w-4" />
               {submitting
@@ -335,4 +335,3 @@ export function CartCheckoutModal({
     </dialog>
   );
 }
-

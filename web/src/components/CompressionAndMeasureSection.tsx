@@ -91,66 +91,66 @@ export function CompressionAndMeasureSection() {
   return (
     <section
       id="como-medirte"
-      className="border-y border-stone-200 bg-white py-16"
+      className="em-band-white py-24"
       aria-label="Ingeniería de compresión y guía anatómica de medidas"
     >
-      <div className="mx-auto max-w-7xl space-y-16 px-4 sm:px-6">
-        {/* Bloque 1: Escala de Compresión mmHg (Bauerfeind UX) */}
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-          <div className="space-y-4 lg:col-span-5">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-teal-800">
-              <Activity className="h-4 w-4" />
-              No pidas compresión por pedir
+      <div className="mx-auto max-w-7xl space-y-24 px-4 sm:px-6">
+        {/* Bloque 1: Escala de Compresión mmHg */}
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="min-w-0 space-y-5 lg:col-span-5">
+            <span className="em-kicker-accent inline-flex items-center gap-1.5">
+              <Activity className="h-3.5 w-3.5" />
+              Ingeniería de Compresión
             </span>
-            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-              Entiende los milímetros de mercurio (mmHg)
+            <h2 className="em-heading text-3xl sm:text-4xl">
+              Entiende los milímetros de <em className="em-accent font-normal italic">mercurio (mmHg)</em>
             </h2>
-            <p className="text-sm leading-relaxed text-slate-600">
-              Una media común de droguería aprieta igual en todas partes y puede cortar la circulación. Las prendas Elastimedias aplican un <strong>gradiente decreciente real</strong>: 100% en el tobillo, ~70% en pantorrilla y ~40% en el muslo para impulsar el retorno venoso.
+            <p className="em-muted text-sm leading-relaxed">
+              Una media común aprieta igual en todas partes y puede cortar la circulación. Las prendas Elastimedias aplican un <strong className="em-ink font-semibold">gradiente decreciente real</strong>: 100% en el tobillo, ~70% en pantorrilla y ~40% en el muslo para impulsar el retorno venoso.
             </p>
 
             {/* Barra de gradiente visual */}
-            <div className="rounded-2xl border border-stone-200 bg-[#FAF8F5] p-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-700">
+            <div className="em-card rounded-2xl p-5">
+              <p className="em-kicker">
                 Perfil de presión decreciente real
               </p>
-              <div className="mt-3 space-y-2.5 text-xs">
+              <div className="mt-4 space-y-3 text-xs">
                 <div>
-                  <div className="flex justify-between font-semibold text-slate-800">
+                  <div className="em-ink flex justify-between font-medium">
                     <span>Tobillo (cB) · Máximo impulso</span>
-                    <span>100%</span>
+                    <span className="em-accent font-mono font-bold">100%</span>
                   </div>
-                  <div className="mt-1 h-2 rounded-full bg-stone-200">
-                    <div className="h-2 w-full rounded-full bg-teal-700" />
+                  <div className="mt-1.5 h-2 rounded-full bg-[var(--em-tag-bg)]">
+                    <div className="h-2 w-full rounded-full bg-gradient-to-r from-[#1f5f73] to-[#3f7f94] dark:from-[#7fa7b6] dark:to-[#a9cdd9]" />
                   </div>
                 </div>
                 <div>
-                  <div className="flex justify-between font-semibold text-slate-800">
+                  <div className="em-ink flex justify-between font-medium">
                     <span>Pantorrilla (cC) · Contención media</span>
-                    <span>70%</span>
+                    <span className="em-accent font-mono font-bold">70%</span>
                   </div>
-                  <div className="mt-1 h-2 rounded-full bg-stone-200">
-                    <div className="h-2 w-[70%] rounded-full bg-teal-600" />
+                  <div className="mt-1.5 h-2 rounded-full bg-[var(--em-tag-bg)]">
+                    <div className="h-2 w-[70%] rounded-full bg-gradient-to-r from-[#1f5f73] to-[#3f7f94] dark:from-[#7fa7b6] dark:to-[#a9cdd9]" />
                   </div>
                 </div>
                 <div>
-                  <div className="flex justify-between font-semibold text-slate-800">
+                  <div className="em-ink flex justify-between font-medium">
                     <span>Muslo (cG) · Transición suave</span>
-                    <span>40%</span>
+                    <span className="em-accent font-mono font-bold">40%</span>
                   </div>
-                  <div className="mt-1 h-2 rounded-full bg-stone-200">
-                    <div className="h-2 w-[40%] rounded-full bg-teal-500" />
+                  <div className="mt-1.5 h-2 rounded-full bg-[var(--em-tag-bg)]">
+                    <div className="h-2 w-[40%] rounded-full bg-gradient-to-r from-[#1f5f73] to-[#3f7f94] dark:from-[#7fa7b6] dark:to-[#a9cdd9]" />
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="rounded-3xl border border-stone-200 bg-[#FAF8F5] p-6 sm:p-8 lg:col-span-7">
+          <div className="em-card min-w-0 rounded-3xl p-5 sm:p-8 lg:col-span-7">
             <div
               role="tablist"
               aria-label="Niveles de compresión médica"
-              className="flex border-b border-stone-300"
+              className="em-divider flex border-b"
             >
               {(["15-20", "20-30", "30-40"] as const).map((lvl) => (
                 <button
@@ -160,8 +160,10 @@ export function CompressionAndMeasureSection() {
                   role="tab"
                   aria-selected={level === lvl}
                   onClick={() => setLevel(lvl)}
-                  className={`flex-1 whitespace-nowrap px-3 py-3 text-sm font-bold transition ${
-                    level === lvl ? "text-teal-800" : "text-slate-600 hover:text-slate-900"
+                  className={`flex-1 whitespace-nowrap px-3 py-3 text-sm font-semibold transition ${
+                    level === lvl
+                      ? "em-accent"
+                      : "em-muted hover:text-[var(--em-ink)]"
                   }`}
                 >
                   {lvl} mmHg
@@ -173,62 +175,57 @@ export function CompressionAndMeasureSection() {
               role="tabpanel"
               aria-labelledby={`${scaleTabId}-${level}`}
               tabIndex={0}
-              className="mt-6 space-y-4"
+              className="mt-6 space-y-5"
             >
               <div>
-                <h3 className="text-lg font-extrabold text-slate-900">
+                <h3 className="em-ink text-lg font-bold">
                   {currentLevel.titulo}
                 </h3>
-                <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">
+                <p className="em-kicker-accent mt-1">
                   {currentLevel.subtitulo}
                 </p>
               </div>
-              <p className="text-sm leading-relaxed text-slate-700">
+              <p className="em-ink-soft text-sm leading-relaxed">
                 {currentLevel.uso}
               </p>
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div className="rounded-xl border border-stone-200 bg-white p-4">
-                  <span className="text-xs font-bold uppercase text-slate-500">
-                    Perfil recomendado
-                  </span>
-                  <p className="mt-1 text-sm text-slate-800">{currentLevel.perfil}</p>
+              <div className="grid gap-3.5 sm:grid-cols-2">
+                <div className="em-card-soft rounded-xl p-4">
+                  <span className="em-kicker">Perfil recomendado</span>
+                  <p className="em-ink-soft mt-1.5 text-sm leading-relaxed">{currentLevel.perfil}</p>
                 </div>
-                <div className="rounded-xl border border-stone-200 bg-white p-4">
-                  <span className="text-xs font-bold uppercase text-slate-500">
-                    Confección Elastimedias
-                  </span>
-                  <p className="mt-1 text-sm text-slate-800">{currentLevel.lineaSugerida}</p>
+                <div className="em-card-soft rounded-xl p-4">
+                  <span className="em-kicker">Confección</span>
+                  <p className="em-ink-soft mt-1.5 text-sm leading-relaxed">{currentLevel.lineaSugerida}</p>
                 </div>
               </div>
 
-              {/* Comparativa psicológica: Genérica vs A Medida */}
-              <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white">
+              <div className="em-card-soft overflow-x-auto rounded-2xl">
                 <table className="w-full text-left text-xs">
                   <caption className="visually-hidden">
                     Comparación entre media genérica y confección a medida Elastimedias
                   </caption>
-                  <thead className="border-b border-stone-200 bg-stone-50 text-[11px] uppercase text-slate-600">
+                  <thead className="em-divider border-b text-[11px] uppercase tracking-wider">
                     <tr>
-                      <th scope="col" className="px-4 py-2.5">Criterio</th>
-                      <th scope="col" className="px-4 py-2.5">Genérica de droguería</th>
-                      <th scope="col" className="px-4 py-2.5 text-teal-800">Elastimedias a medida</th>
+                      <th scope="col" className="em-muted px-4 py-3 font-semibold">Criterio</th>
+                      <th scope="col" className="em-muted px-4 py-3 font-semibold">Genérica</th>
+                      <th scope="col" className="em-accent px-4 py-3 font-bold">Elastimedias a medida</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-100">
+                  <tbody className="divide-y divide-[var(--em-border)]">
                     <tr>
-                      <th scope="row" className="px-4 py-2.5 font-semibold text-slate-800">Presión</th>
-                      <td className="px-4 py-2.5 text-slate-500">Uniforme (puede tallar o cortar)</td>
-                      <td className="px-4 py-2.5 font-semibold text-teal-900">Gradiente real 100% → 40%</td>
+                      <th scope="row" className="em-ink px-4 py-3 font-semibold">Presión</th>
+                      <td className="em-muted px-4 py-3">Uniforme (puede tallar o cortar)</td>
+                      <td className="em-ink px-4 py-3 font-semibold">Gradiente real 100% → 40%</td>
                     </tr>
                     <tr>
-                      <th scope="row" className="px-4 py-2.5 font-semibold text-slate-800">Ajuste</th>
-                      <td className="px-4 py-2.5 text-slate-500">Talla estándar aproximada</td>
-                      <td className="px-4 py-2.5 font-semibold text-teal-900">Contornos anatómicos exactos</td>
+                      <th scope="row" className="em-ink px-4 py-3 font-semibold">Ajuste</th>
+                      <td className="em-muted px-4 py-3">Talla estándar aproximada</td>
+                      <td className="em-ink px-4 py-3 font-semibold">Contornos anatómicos exactos</td>
                     </tr>
                     <tr>
-                      <th scope="row" className="px-4 py-2.5 font-semibold text-slate-800">Tejido</th>
-                      <td className="px-4 py-2.5 text-slate-500">Pierde tensión rápido</td>
-                      <td className="px-4 py-2.5 font-semibold text-teal-900">Lycra Powernet 82/18 + costura plana</td>
+                      <th scope="row" className="em-ink px-4 py-3 font-semibold">Tejido</th>
+                      <td className="em-muted px-4 py-3">Pierde tensión rápido</td>
+                      <td className="em-ink px-4 py-3 font-semibold">Lycra Powernet 82/18 + costura plana</td>
                     </tr>
                   </tbody>
                 </table>
@@ -237,75 +234,71 @@ export function CompressionAndMeasureSection() {
           </div>
         </div>
 
-        {/* Bloque 2: Guía Anatómica de Toma de Medidas (Bauerfeind + Marena UX) */}
-        <div className="grid gap-8 rounded-3xl border border-stone-200 bg-[#F3EFEA] p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white p-6">
-              <p className="text-center text-xs font-bold uppercase tracking-wider text-teal-800">
+        {/* Bloque 2: Guía Anatómica de Toma de Medidas */}
+        <div className="em-card grid gap-8 rounded-3xl p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
+          <div className="min-w-0 lg:col-span-5">
+            <div className="em-card-soft overflow-hidden rounded-2xl p-6">
+              <p className="em-kicker-accent text-center">
                 Mapa Anatómico · {currentMeasure.label}
               </p>
 
-              {/* Diagrama Vectorial Clínico Interactivo */}
               <svg
                 viewBox="0 0 260 320"
                 role="img"
                 aria-label={`Diagrama anatómico de puntos de medida para ${currentMeasure.label}`}
-                className="mx-auto mt-3 h-72 w-full max-w-[240px]"
+                className="mx-auto mt-4 h-72 w-full max-w-[240px]"
               >
-                {/* Silueta minimalista pierna/torso */}
                 <path
                   d="M85 28 C85 28 175 28 175 28 L178 90 C180 120 170 155 164 185 C160 205 162 245 154 275 L164 295 C166 300 158 304 140 304 L125 304 L126 270 C123 240 120 205 122 175 C118 145 110 115 106 90 L85 90 Z"
-                  fill="#FAF8F5"
-                  stroke="#334155"
-                  strokeWidth="2"
+                  fill="var(--em-bg)"
+                  stroke="var(--em-muted)"
+                  strokeWidth="1.8"
                 />
-                {/* Zonas resaltadas según prenda */}
                 {garment === "FAJA" && (
                   <>
-                    <ellipse cx="130" cy="40" rx="44" ry="8" fill="none" stroke="#0F766E" strokeWidth="2.5" strokeDasharray="4 3" />
-                    <circle cx="186" cy="40" r="11" fill="#0F766E" />
-                    <text x="186" y="44" textAnchor="middle" fill="#fff" fontSize="9" fontWeight="700">SUB</text>
+                    <ellipse cx="130" cy="40" rx="44" ry="8" fill="none" stroke="var(--em-accent)" strokeWidth="2.4" strokeDasharray="4 3" />
+                    <circle cx="186" cy="40" r="12" fill="var(--em-accent)" />
+                    <text x="186" y="43.5" textAnchor="middle" fill="var(--em-bg)" fontSize="8.5" fontWeight="700">SUB</text>
 
-                    <ellipse cx="132" cy="70" rx="42" ry="8" fill="none" stroke="#0F766E" strokeWidth="2.5" />
-                    <circle cx="186" cy="70" r="11" fill="#0F766E" />
-                    <text x="186" y="74" textAnchor="middle" fill="#fff" fontSize="9" fontWeight="700">CIN</text>
+                    <ellipse cx="132" cy="70" rx="42" ry="8" fill="none" stroke="var(--em-accent)" strokeWidth="2.4" />
+                    <circle cx="186" cy="70" r="12" fill="var(--em-accent)" />
+                    <text x="186" y="73.5" textAnchor="middle" fill="var(--em-bg)" fontSize="8.5" fontWeight="700">CIN</text>
 
-                    <ellipse cx="136" cy="108" rx="42" ry="9" fill="none" stroke="#0F766E" strokeWidth="2.5" />
-                    <circle cx="186" cy="108" r="11" fill="#0F766E" />
-                    <text x="186" y="112" textAnchor="middle" fill="#fff" fontSize="9" fontWeight="700">CAD</text>
+                    <ellipse cx="136" cy="108" rx="42" ry="9" fill="none" stroke="var(--em-accent)" strokeWidth="2.4" />
+                    <circle cx="186" cy="108" r="12" fill="var(--em-accent)" />
+                    <text x="186" y="111.5" textAnchor="middle" fill="var(--em-bg)" fontSize="8.5" fontWeight="700">CAD</text>
                   </>
                 )}
 
                 {garment === "AT" && (
                   <>
-                    <ellipse cx="132" cy="70" rx="42" ry="8" fill="none" stroke="#0F766E" strokeWidth="2.5" />
-                    <circle cx="188" cy="70" r="11" fill="#0F766E" />
-                    <text x="188" y="74" textAnchor="middle" fill="#fff" fontSize="8.5" fontWeight="700">CAD</text>
+                    <ellipse cx="132" cy="70" rx="42" ry="8" fill="none" stroke="var(--em-accent)" strokeWidth="2.4" />
+                    <circle cx="188" cy="70" r="12" fill="var(--em-accent)" />
+                    <text x="188" y="73.5" textAnchor="middle" fill="var(--em-bg)" fontSize="8.5" fontWeight="700">CAD</text>
                   </>
                 )}
 
                 {(garment === "AG" || garment === "AT") && (
                   <>
-                    <ellipse cx="144" cy="136" rx="28" ry="7" fill="none" stroke="#0F766E" strokeWidth="2.5" />
-                    <circle cx="188" cy="136" r="11" fill="#0F766E" />
-                    <text x="188" y="140" textAnchor="middle" fill="#fff" fontSize="9" fontWeight="700">cG</text>
+                    <ellipse cx="144" cy="136" rx="28" ry="7" fill="none" stroke="var(--em-accent)" strokeWidth="2.4" />
+                    <circle cx="188" cy="136" r="12" fill="var(--em-accent)" />
+                    <text x="188" y="139.5" textAnchor="middle" fill="var(--em-bg)" fontSize="9" fontWeight="700">cG</text>
                   </>
                 )}
 
                 {garment !== "FAJA" && (
                   <>
-                    <ellipse cx="141" cy="208" rx="20" ry="6" fill="none" stroke="#0F766E" strokeWidth="2.5" />
-                    <circle cx="188" cy="208" r="11" fill="#0F766E" />
-                    <text x="188" y="212" textAnchor="middle" fill="#fff" fontSize="9" fontWeight="700">cC</text>
+                    <ellipse cx="141" cy="208" rx="20" ry="6" fill="none" stroke="var(--em-accent)" strokeWidth="2.4" />
+                    <circle cx="188" cy="208" r="12" fill="var(--em-accent)" />
+                    <text x="188" y="211.5" textAnchor="middle" fill="var(--em-bg)" fontSize="9" fontWeight="700">cC</text>
 
-                    <ellipse cx="140" cy="264" rx="14" ry="5" fill="none" stroke="#0F766E" strokeWidth="2.5" />
-                    <circle cx="188" cy="264" r="11" fill="#0F766E" />
-                    <text x="188" y="268" textAnchor="middle" fill="#fff" fontSize="9" fontWeight="700">cB</text>
+                    <ellipse cx="140" cy="264" rx="14" ry="5" fill="none" stroke="var(--em-accent)" strokeWidth="2.4" />
+                    <circle cx="188" cy="264" r="12" fill="var(--em-accent)" />
+                    <text x="188" y="267.5" textAnchor="middle" fill="var(--em-bg)" fontSize="9" fontWeight="700">cB</text>
 
-                    {/* Flecha vertical de largo */}
-                    <line x1="72" y1={garment === "AD" ? 182 : 136} x2="72" y2="296" stroke="#0F766E" strokeWidth="2" />
-                    <circle cx="52" cy="225" r="12" fill="#0F172A" />
-                    <text x="52" y="229" textAnchor="middle" fill="#fff" fontSize="9" fontWeight="700">
+                    <line x1="72" y1={garment === "AD" ? 182 : 136} x2="72" y2="296" stroke="var(--em-accent)" strokeWidth="2" />
+                    <circle cx="52" cy="225" r="12" fill="var(--em-ink)" />
+                    <text x="52" y="228.5" textAnchor="middle" fill="var(--em-bg)" fontSize="9" fontWeight="700">
                       {garment === "AD" ? "lD" : "lG"}
                     </text>
                   </>
@@ -314,21 +307,21 @@ export function CompressionAndMeasureSection() {
             </div>
           </div>
 
-          <div className="space-y-5 lg:col-span-7">
+          <div className="min-w-0 space-y-5 lg:col-span-7">
             <div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-teal-800">
-                <Ruler className="h-4 w-4" />
-                Guía Clínica de Toma de Medidas
+              <span className="em-kicker-accent inline-flex items-center gap-1.5">
+                <Ruler className="h-3.5 w-3.5" />
+                Guía Anatómica de Medidas
               </span>
-              <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-                ¿Cómo tomamos tus medidas exactas?
+              <h2 className="em-heading mt-2 text-3xl sm:text-4xl">
+                ¿Cómo tomamos tus <em className="em-accent font-normal italic">medidas exactas</em>?
               </h2>
             </div>
 
             <div
               role="tablist"
               aria-label="Puntos de medida según prenda"
-              className="flex overflow-x-auto border-b border-stone-300"
+              className="em-divider flex overflow-x-auto border-b"
             >
               {(["AD", "AG", "AT", "FAJA"] as const).map((g) => (
                 <button
@@ -338,8 +331,8 @@ export function CompressionAndMeasureSection() {
                   role="tab"
                   aria-selected={garment === g}
                   onClick={() => setGarment(g)}
-                  className={`flex-none whitespace-nowrap px-4 py-2.5 text-xs font-bold uppercase tracking-wide transition ${
-                    garment === g ? "text-teal-800" : "text-slate-600 hover:text-slate-900"
+                  className={`flex-none whitespace-nowrap px-4 py-2.5 text-xs font-semibold uppercase tracking-wider transition ${
+                    garment === g ? "em-accent" : "em-muted hover:text-[var(--em-ink)]"
                   }`}
                 >
                   {MEASURE_GUIDES[g].label}
@@ -356,15 +349,15 @@ export function CompressionAndMeasureSection() {
               {currentMeasure.puntos.map((pt) => (
                 <div
                   key={pt.codigo}
-                  className="rounded-xl border border-stone-200 bg-white p-4"
+                  className="em-card-soft rounded-xl p-4"
                 >
                   <div className="flex items-center gap-2">
-                    <span className="rounded-md bg-teal-700 px-2 py-0.5 font-mono text-xs font-bold text-white">
+                    <span className="em-btn-action rounded-md px-2 py-0.5 font-mono text-xs font-bold">
                       {pt.codigo}
                     </span>
-                    <span className="text-sm font-bold text-slate-900">{pt.nombre}</span>
+                    <span className="em-ink text-sm font-bold">{pt.nombre}</span>
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                  <p className="em-muted mt-1.5 text-xs leading-relaxed">
                     {pt.donde}
                   </p>
                 </div>
@@ -372,16 +365,16 @@ export function CompressionAndMeasureSection() {
             </div>
 
             <div className="grid gap-3 pt-1 sm:grid-cols-2">
-              <div className="flex items-start gap-2.5 rounded-xl border border-stone-200 bg-white/80 p-3.5 text-xs text-slate-700">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />
+              <div className="em-card-soft em-ink-soft flex items-start gap-2.5 rounded-xl p-3.5 text-xs leading-relaxed">
+                <Clock className="em-accent mt-0.5 h-4 w-4 shrink-0" />
                 <span>
-                  <strong>Horario ideal (8:00 a.m. – 12:00 m.):</strong> Tomamos medidas en la mañana cuando las piernas están descansadas y sin inflamación.
+                  <strong className="em-ink">Toma en sede sin costo (8:00 a.m. – 12:00 m.):</strong> En camilla en Ed. Comedal sin inflamación; también ofrecemos domicilio a costo accesible.
                 </span>
               </div>
-              <div className="flex items-start gap-2.5 rounded-xl border border-stone-200 bg-white/80 p-3.5 text-xs text-slate-700">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />
+              <div className="em-card-soft em-ink-soft flex items-start gap-2.5 rounded-xl p-3.5 text-xs leading-relaxed">
+                <ShieldCheck className="em-accent mt-0.5 h-4 w-4 shrink-0" />
                 <span>
-                  <strong>Regla clínica:</strong> Si estás fuera de Medellín, te guiamos paso a paso por videollamada con cinta métrica flexible.
+                  <strong className="em-ink">Videollamada nacional:</strong> Si estás fuera de Medellín o con movilidad reducida, te guiamos paso a paso en vivo.
                 </span>
               </div>
             </div>
@@ -391,4 +384,3 @@ export function CompressionAndMeasureSection() {
     </section>
   );
 }
-

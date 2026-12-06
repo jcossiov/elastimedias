@@ -65,17 +65,17 @@ export function ProductDetailModal({
     <dialog
       ref={dialogRef}
       aria-labelledby={titleId}
-      className="m-auto w-full max-w-3xl rounded-3xl border border-stone-200 bg-white p-0 shadow-2xl open:block"
+      className="em-modal m-auto w-[calc(100vw-1.5rem)] max-w-3xl rounded-3xl p-0 shadow-2xl open:block"
     >
-      <div className="flex items-center justify-between border-b border-stone-200 bg-[#FAF8F5] px-6 py-4">
+      <div className="em-card-soft em-divider flex items-center justify-between border-x-0 border-t-0 px-6 py-4">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full bg-teal-100 px-3 py-0.5 text-xs font-bold text-teal-900">
+          <span className="em-tag rounded-full px-3 py-1 text-xs font-semibold">
             {producto.linea === "a_medida"
               ? "Confección Clínica a Medida"
               : "Línea Comercial por Talla"}
           </span>
           {producto.codigo_anatomico && (
-            <span className="rounded-full bg-stone-200 px-2.5 py-0.5 font-mono text-xs font-semibold text-slate-800">
+            <span className="em-card em-ink-soft rounded-full px-2.5 py-0.5 font-mono text-xs font-semibold">
               {producto.codigo_anatomico}
             </span>
           )}
@@ -84,7 +84,7 @@ export function ProductDetailModal({
           type="button"
           onClick={() => dialogRef.current?.close()}
           aria-label="Cerrar ficha técnica"
-          className="rounded-lg p-2 text-slate-500 hover:bg-stone-200 hover:text-slate-900"
+          className="em-muted rounded-full p-2 transition hover:bg-[var(--em-tag-bg)] hover:text-[var(--em-ink)]"
         >
           <X className="h-5 w-5" />
         </button>
@@ -95,7 +95,7 @@ export function ProductDetailModal({
           {/* Imagen y selector frontal/posterior */}
           <div className="space-y-3 md:col-span-5">
             {activeImage ? (
-              <div className="overflow-hidden rounded-2xl border border-stone-200 bg-[#FAF8F5]">
+              <div className="em-card-soft overflow-hidden rounded-2xl">
                 <img
                   src={activeImage}
                   alt={producto.nombre}
@@ -105,7 +105,7 @@ export function ProductDetailModal({
                 />
               </div>
             ) : (
-              <div className="flex aspect-square items-center justify-center rounded-2xl border border-dashed border-stone-300 bg-[#FAF8F5] p-6 text-center text-xs font-semibold text-slate-500">
+              <div className="em-card-soft em-muted flex aspect-square items-center justify-center rounded-2xl border-dashed p-6 text-center text-xs font-semibold">
                 Prenda confeccionada a medida · Elastimedias
               </div>
             )}
@@ -116,10 +116,8 @@ export function ProductDetailModal({
                   type="button"
                   onClick={() => setShowRear(false)}
                   aria-pressed={!showRear}
-                  className={`flex-1 rounded-xl border px-3 py-2 text-xs font-semibold ${
-                    !showRear
-                      ? "border-teal-700 bg-teal-50 text-teal-900"
-                      : "border-stone-300 bg-white text-slate-700"
+                  className={`flex-1 rounded-xl px-3 py-2 text-xs font-semibold transition ${
+                    !showRear ? "em-btn-action" : "em-btn-outline"
                   }`}
                 >
                   Vista frontal
@@ -128,10 +126,8 @@ export function ProductDetailModal({
                   type="button"
                   onClick={() => setShowRear(true)}
                   aria-pressed={showRear}
-                  className={`flex-1 rounded-xl border px-3 py-2 text-xs font-semibold ${
-                    showRear
-                      ? "border-teal-700 bg-teal-50 text-teal-900"
-                      : "border-stone-300 bg-white text-slate-700"
+                  className={`flex-1 rounded-xl px-3 py-2 text-xs font-semibold transition ${
+                    showRear ? "em-btn-action" : "em-btn-outline"
                   }`}
                 >
                   Vista posterior
@@ -144,60 +140,67 @@ export function ProductDetailModal({
           <div className="flex flex-col justify-between space-y-5 md:col-span-7">
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-xs text-slate-500">{producto.sku}</span>
+                <span className="em-muted font-mono text-xs">{producto.sku}</span>
                 {producto.etapa_uso && (
-                  <span className="text-xs font-semibold text-teal-800">
+                  <span className="em-accent text-xs font-semibold">
                     {producto.etapa_uso}
                   </span>
                 )}
               </div>
 
-              <h1 id={titleId} className="text-2xl font-extrabold text-slate-900">
+              <h1 id={titleId} className="em-heading text-2xl sm:text-3xl">
                 {producto.nombre}
               </h1>
 
-              <div className="text-2xl font-extrabold text-slate-900">
+              <div className="em-ink font-display text-2xl font-medium">
                 {producto.precio_cop > 0 ? (
-                  <span>{formatCOP(producto.precio_cop)}</span>
+                  <span>
+                    {producto.linea === "a_medida" && (
+                      <span className="em-muted mr-1.5 font-sans text-xs font-normal">
+                        Desde
+                      </span>
+                    )}
+                    {formatCOP(producto.precio_cop)}
+                  </span>
                 ) : (
-                  <span className="text-lg text-teal-800">
+                  <span className="em-accent font-sans text-base font-semibold">
                     Cotización según medidas y fórmula médica
                   </span>
                 )}
               </div>
 
-              <p className="text-sm leading-relaxed text-slate-700">
+              <p className="em-ink-soft text-sm leading-relaxed">
                 {producto.descripcion_corta}
               </p>
 
               {producto.descripcion_clinica && (
-                <p className="rounded-xl border border-stone-200 bg-[#FAF8F5] p-3.5 text-xs leading-relaxed text-slate-700">
-                  <strong>Indicación clínica:</strong> {producto.descripcion_clinica}
+                <p className="em-card-soft em-ink-soft rounded-xl p-3.5 text-xs leading-relaxed">
+                  <strong className="em-ink">Indicación clínica:</strong> {producto.descripcion_clinica}
                 </p>
               )}
 
               <dl className="grid gap-2.5 pt-1 text-xs sm:grid-cols-2">
                 {producto.compresion && (
-                  <div className="rounded-xl border border-stone-200 p-3">
-                    <dt className="font-semibold text-slate-500">Compresión</dt>
-                    <dd className="mt-0.5 font-bold text-slate-900">{producto.compresion}</dd>
+                  <div className="em-card-soft rounded-xl p-3">
+                    <dt className="em-muted font-medium">Compresión</dt>
+                    <dd className="em-ink mt-0.5 font-bold">{producto.compresion}</dd>
                   </div>
                 )}
-                <div className="rounded-xl border border-stone-200 p-3">
-                  <dt className="flex items-center gap-1 font-semibold text-slate-500">
+                <div className="em-card-soft rounded-xl p-3">
+                  <dt className="em-muted flex items-center gap-1 font-medium">
                     <Clock className="h-3.5 w-3.5" /> Entrega
                   </dt>
-                  <dd className="mt-0.5 font-bold text-slate-900">{producto.tiempo_entrega}</dd>
+                  <dd className="em-ink mt-0.5 font-bold">{producto.tiempo_entrega}</dd>
                 </div>
-                <div className="rounded-xl border border-stone-200 p-3 sm:col-span-2">
-                  <dt className="font-semibold text-slate-500">Tejido y confección</dt>
-                  <dd className="mt-0.5 font-semibold text-slate-800">{producto.material}</dd>
+                <div className="em-card-soft rounded-xl p-3 sm:col-span-2">
+                  <dt className="em-muted font-medium">Tejido y confección</dt>
+                  <dd className="em-ink-soft mt-0.5 font-semibold">{producto.material}</dd>
                 </div>
               </dl>
 
               {producto.linea === "generica" && (
                 <div className="pt-1">
-                  <span className="mb-1.5 block text-xs font-bold text-slate-800">
+                  <span className="em-ink mb-2 block text-xs font-bold">
                     Selecciona tu talla:
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -207,10 +210,8 @@ export function ProductDetailModal({
                         type="button"
                         onClick={() => setSelectedTalla(t)}
                         aria-pressed={selectedTalla === t}
-                        className={`min-h-10 min-w-11 rounded-lg px-3.5 py-1.5 text-xs font-bold transition ${
-                          selectedTalla === t
-                            ? "bg-slate-900 text-white"
-                            : "border border-stone-300 bg-white text-slate-700 hover:bg-stone-100"
+                        className={`min-h-10 min-w-11 rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
+                          selectedTalla === t ? "em-btn-action" : "em-btn-outline"
                         }`}
                       >
                         {t}
@@ -220,21 +221,21 @@ export function ProductDetailModal({
                 </div>
               )}
 
-              <div className="space-y-1.5 rounded-xl bg-teal-50/70 p-3 text-xs text-teal-950">
+              <div className="em-tag space-y-1.5 rounded-xl p-3.5 text-xs">
                 <p className="flex items-center gap-1.5 font-semibold">
-                  <Ruler className="h-3.5 w-3.5 shrink-0 text-teal-700" />
+                  <Ruler className="h-3.5 w-3.5 shrink-0" />
                   {producto.linea === "a_medida"
                     ? "No uses tu talla de ropa común: tomamos tus medidas reales en camilla, a domicilio o por videollamada."
                     : "Cambios por talla disponibles presentando la prenda sin uso y en su empaque original."}
                 </p>
-                <p className="flex items-center gap-1.5 text-teal-900">
-                  <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-teal-700" />
+                <p className="flex items-center gap-1.5 opacity-90">
+                  <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
                   Atención clínica directa en Edificio Comedal · Cons. 1501, Medellín.
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-col gap-2.5 border-t border-stone-200 pt-4 sm:flex-row">
+            <div className="em-divider flex flex-col gap-2.5 border-t pt-4 sm:flex-row">
               {producto.linea === "a_medida" ? (
                 <button
                   type="button"
@@ -243,7 +244,7 @@ export function ProductDetailModal({
                     dialogRef.current?.close();
                     onScheduleMeasure(current);
                   }}
-                  className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-bold text-white hover:bg-teal-800"
+                  className="em-btn-action inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
                 >
                   <CalendarCheck className="h-4 w-4" />
                   Agendar Toma de Medidas
@@ -256,7 +257,7 @@ export function ProductDetailModal({
                     dialogRef.current?.close();
                     onAddToCart(current, selectedTalla);
                   }}
-                  className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-bold text-white hover:bg-slate-800"
+                  className="em-btn-action inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
                 >
                   <ShoppingBag className="h-4 w-4" />
                   Agregar al carrito (Talla {selectedTalla})
@@ -269,15 +270,15 @@ export function ProductDetailModal({
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-emerald-600 px-4 py-3 text-sm font-semibold text-emerald-800 hover:bg-emerald-50"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-emerald-600/50 bg-emerald-600/10 px-4 py-3 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-600 hover:text-white dark:border-emerald-400/40 dark:text-emerald-300 dark:hover:bg-emerald-600 dark:hover:text-white"
               >
                 <MessageCircle className="h-4 w-4" />
                 Asesoría / Fórmula
               </a>
             </div>
 
-            <p className="flex items-center gap-1.5 text-[11px] text-slate-500">
-              <CheckCircle2 className="h-3.5 w-3.5 text-teal-700" />
+            <p className="em-muted flex items-center gap-1.5 text-[11px]">
+              <CheckCircle2 className="em-accent h-3.5 w-3.5" />
               Datos protegidos bajo Ley 1581 de 2012 · Respaldo +23 años.
             </p>
           </div>
@@ -286,4 +287,3 @@ export function ProductDetailModal({
     </dialog>
   );
 }
-

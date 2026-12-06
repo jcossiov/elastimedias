@@ -101,21 +101,21 @@ export function GuidedFinder({
           nivel: "15–20 mmHg · Preventiva / Descanso Diario",
           titulo: "Tu camino ideal: Línea Comercial por Talla",
           mensaje:
-            "Para descanso diario, docencia o viajes sin fórmula médica, puedes comprar directo con pago seguro Bold y recibir en 1 a 2 días hábiles.",
+            "Para descanso diario, docencia o viajes sin fórmula médica, puedes comprar directo en línea y recibir en 1 a 2 días hábiles.",
         }
       : necesidad === "postop"
       ? {
           nivel: "Compresión Postquirúrgica Graduada",
           titulo: "Tu camino ideal: Faja Postquirúrgica a Medida",
           mensaje:
-            "En postoperatorio, una prenda estándar que enrolle o marque la piel retrasa tu recuperación. Confeccionamos sobre tus medidas reales en 5 a 8 días hábiles.",
+            "En postoperatorio, una prenda estándar que enrolle retrasa tu recuperación. Confeccionamos sobre tus medidas reales en 5 a 8 días hábiles.",
         }
       : necesidad === "ortesis"
       ? {
           nivel: "Presoterapia Clínica Especializada",
           titulo: "Tu camino ideal: Órtesis Anatómica a Medida",
           mensaje:
-            "Elaboramos guantes, manoplas, máscaras y fundas para muñón milimétricamente adaptadas a la fórmula de tu especialista.",
+            "Elaboramos guantes, manoplas, máscaras y fundas para muñón adaptadas milimétricamente a la fórmula de tu especialista.",
         }
       : {
           nivel: "20–30 mmHg / 30–40 mmHg · Terapéutica a Medida",
@@ -128,59 +128,53 @@ export function GuidedFinder({
   const alternativa = recomendaciones[1];
 
   return (
-    <section
+    <div
       id="buscador-clinico"
-      aria-labelledby="finder-heading"
-      className="scroll-reveal mx-auto max-w-5xl px-4 py-16 sm:px-6"
+      className="scroll-reveal mx-auto max-w-5xl px-4 pb-16 pt-6 sm:px-6"
     >
-      <div className="overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm">
-        {/* Encabezado limpio con indicador de progreso */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 bg-[#F3EFEA] px-6 py-5 sm:px-10">
+      <div className="em-card overflow-hidden rounded-3xl">
+        {/* Encabezado limpio con indicador minimalista */}
+        <div className="em-card-soft em-divider flex flex-wrap items-center justify-between gap-4 border-x-0 border-t-0 px-6 py-6 sm:px-10">
           <div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-teal-800">
-              <Stethoscope className="h-4 w-4" />
-              Diagnóstico Guiado en 30 Segundos
+            <span className="em-kicker-accent inline-flex items-center gap-1.5">
+              <Stethoscope className="h-3.5 w-3.5" />
+              Orientación Clínica Personalizada
             </span>
             <h2
               id="finder-heading"
-              className="mt-1 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl"
+              className="em-heading mt-1.5 text-2xl sm:text-3xl"
             >
-              Te ayudamos a elegir sin adivinar
+              Te ayudamos a elegir <em className="em-accent font-normal italic">sin adivinar</em>
             </h2>
           </div>
 
-          <div className="flex items-center gap-2 text-xs font-bold text-slate-600">
-            {([1, 2, 3, 4] as const).map((n) => (
-              <span
-                key={n}
-                className={`flex h-7 min-w-7 items-center justify-center rounded-full px-2 transition ${
-                  step === n
-                    ? "bg-teal-800 text-white"
-                    : step > n
-                    ? "bg-teal-100 text-teal-900"
-                    : "bg-stone-200 text-slate-500"
-                }`}
-              >
-                {n === 4 ? "✓" : `0${n}`}
-              </span>
-            ))}
+          <div className="flex items-center gap-3">
+            <span className="em-muted text-xs font-medium">
+              {step < 4 ? `Paso ${step} de 3` : "Recomendación lista"}
+            </span>
+            <div className="flex gap-1.5" aria-hidden>
+              {[1, 2, 3].map((n) => (
+                <span
+                  key={n}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    step >= n
+                      ? "w-6 bg-[var(--em-accent)]"
+                      : "w-3 bg-[var(--em-tag-bg)]"
+                  }`}
+                />
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* Contenido progresivo: 1 pregunta enfocada por pantalla */}
         <div className="p-6 sm:p-10">
           {step === 1 && (
             <div className="space-y-6">
-              <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                  Paso 1 de 3
-                </span>
-                <h3 className="mt-1 text-lg font-extrabold text-slate-900 sm:text-xl">
-                  ¿Qué molestia o indicación clínica quieres atender hoy?
-                </h3>
-              </div>
+              <h3 className="em-ink text-lg font-medium sm:text-xl">
+                ¿Qué molestia o indicación clínica quieres atender hoy?
+              </h3>
 
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid gap-3.5 sm:grid-cols-2">
                 {(
                   [
                     {
@@ -215,22 +209,21 @@ export function GuidedFinder({
                       else setZona("rodilla");
                       setStep(2);
                     }}
-                    className={`group flex flex-col justify-between rounded-2xl border p-5 text-left transition hover:border-teal-700 hover:bg-teal-50/40 ${
-                      necesidad === item.id
-                        ? "border-teal-700 bg-teal-50/40"
-                        : "border-stone-200 bg-[#FAF8F5]"
+                    className={`em-card-soft em-card-interactive group flex flex-col justify-between rounded-2xl p-5 text-left ${
+                      necesidad === item.id ? "ring-1 ring-[var(--em-accent)]" : ""
                     }`}
                   >
                     <div>
-                      <span className="block text-sm font-extrabold text-slate-900 group-hover:text-teal-900">
+                      <span className="em-ink block text-sm font-bold group-hover:text-[var(--em-accent)]">
                         {item.title}
                       </span>
-                      <span className="mt-1 block text-xs leading-relaxed text-slate-600">
+                      <span className="em-muted mt-1.5 block text-xs leading-relaxed">
                         {item.desc}
                       </span>
                     </div>
-                    <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-teal-800">
-                      Seleccionar <ArrowRight className="h-3.5 w-3.5" />
+                    <span className="em-accent mt-4 inline-flex items-center gap-1.5 text-xs font-semibold">
+                      Continuar
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                     </span>
                   </button>
                 ))}
@@ -241,18 +234,13 @@ export function GuidedFinder({
           {step === 2 && (
             <div className="space-y-6">
               <div className="flex items-start justify-between gap-4">
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                    Paso 2 de 3
-                  </span>
-                  <h3 className="mt-1 text-lg font-extrabold text-slate-900 sm:text-xl">
-                    ¿Cuentas con fórmula médica o remisión?
-                  </h3>
-                </div>
+                <h3 className="em-ink text-lg font-medium sm:text-xl">
+                  ¿Cuentas con fórmula médica o remisión?
+                </h3>
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-slate-900"
+                  className="em-muted inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition hover:text-[var(--em-ink)]"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" /> Atrás
                 </button>
@@ -265,13 +253,13 @@ export function GuidedFinder({
                     setFormula("con_formula");
                     setStep(3);
                   }}
-                  className="rounded-2xl border border-stone-200 bg-[#FAF8F5] p-6 text-left transition hover:border-teal-700 hover:bg-teal-50/40"
+                  className="em-card-soft em-card-interactive group rounded-2xl p-6 text-left"
                 >
-                  <span className="block text-base font-extrabold text-slate-900">
+                  <span className="em-ink block text-base font-bold group-hover:text-[var(--em-accent)]">
                     Sí, tengo fórmula o indicación médica
                   </span>
-                  <span className="mt-1.5 block text-xs leading-relaxed text-slate-600">
-                    Te orientamos sobre el gradiente exacto (20–30 o 30–40 mmHg) y tomamos tus medidas en camilla, a domicilio o por videollamada.
+                  <span className="em-muted mt-2 block text-xs leading-relaxed">
+                    Te orientamos sobre el gradiente exacto (20–30 o 30–40 mmHg) y tomamos tus medidas en consultorio, a domicilio o por videollamada.
                   </span>
                 </button>
 
@@ -281,13 +269,13 @@ export function GuidedFinder({
                     setFormula("sin_formula");
                     setStep(3);
                   }}
-                  className="rounded-2xl border border-stone-200 bg-[#FAF8F5] p-6 text-left transition hover:border-teal-700 hover:bg-teal-50/40"
+                  className="em-card-soft em-card-interactive group rounded-2xl p-6 text-left"
                 >
-                  <span className="block text-base font-extrabold text-slate-900">
+                  <span className="em-ink block text-base font-bold group-hover:text-[var(--em-accent)]">
                     No, busco prevención o asesoría directa
                   </span>
-                  <span className="mt-1.5 block text-xs leading-relaxed text-slate-600">
-                    Te mostramos si te conviene nuestra Línea Comercial por talla (despacho inmediato) o una valoración personalizada sin compromiso.
+                  <span className="em-muted mt-2 block text-xs leading-relaxed">
+                    Te mostramos si te conviene nuestra línea por talla de despacho inmediato o una valoración personalizada.
                   </span>
                 </button>
               </div>
@@ -297,24 +285,19 @@ export function GuidedFinder({
           {step === 3 && (
             <div className="space-y-6">
               <div className="flex items-start justify-between gap-4">
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                    Paso 3 de 3
-                  </span>
-                  <h3 className="mt-1 text-lg font-extrabold text-slate-900 sm:text-xl">
-                    ¿Qué zona del cuerpo necesita soporte?
-                  </h3>
-                </div>
+                <h3 className="em-ink text-lg font-medium sm:text-xl">
+                  ¿Qué zona del cuerpo necesita soporte?
+                </h3>
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-slate-900"
+                  className="em-muted inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition hover:text-[var(--em-ink)]"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" /> Atrás
                 </button>
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid gap-3.5 sm:grid-cols-2">
                 {(
                   [
                     { id: "rodilla", title: "Hasta la rodilla (AD / Calcetín)", desc: "Pantorrilla, tobillo y prevención vascular diaria." },
@@ -330,12 +313,12 @@ export function GuidedFinder({
                       setZona(item.id);
                       setStep(4);
                     }}
-                    className="rounded-2xl border border-stone-200 bg-[#FAF8F5] p-5 text-left transition hover:border-teal-700 hover:bg-teal-50/40"
+                    className="em-card-soft em-card-interactive group rounded-2xl p-5 text-left"
                   >
-                    <span className="block text-sm font-extrabold text-slate-900">
+                    <span className="em-ink block text-sm font-bold group-hover:text-[var(--em-accent)]">
                       {item.title}
                     </span>
-                    <span className="mt-1 block text-xs text-slate-600">{item.desc}</span>
+                    <span className="em-muted mt-1 block text-xs">{item.desc}</span>
                   </button>
                 ))}
               </div>
@@ -345,49 +328,48 @@ export function GuidedFinder({
           {step === 4 && principal && (
             <div className="space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-teal-900">
-                  <Sparkles className="h-3.5 w-3.5 text-teal-700" />
+                <div className="em-tag inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold">
+                  <Sparkles className="h-3.5 w-3.5" />
                   {guiaClinica.nivel}
                 </div>
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900"
+                  className="em-muted inline-flex items-center gap-1.5 text-xs font-medium transition hover:text-[var(--em-ink)]"
                 >
-                  <RotateCcw className="h-3.5 w-3.5" /> Volver a diagnosticar
+                  <RotateCcw className="h-3.5 w-3.5" /> Volver a consultar
                 </button>
               </div>
 
               <div>
-                <h3 className="text-xl font-extrabold text-slate-900">
+                <h3 className="em-heading text-2xl">
                   {guiaClinica.titulo}
                 </h3>
-                <p className="mt-1 text-sm text-slate-600">{guiaClinica.mensaje}</p>
+                <p className="em-muted mt-1.5 text-sm leading-relaxed">{guiaClinica.mensaje}</p>
               </div>
 
               <div className="grid gap-6 lg:grid-cols-12">
-                {/* Recomendación Principal */}
-                <div className="flex flex-col justify-between rounded-2xl border-2 border-teal-700/30 bg-[#FAF8F5] p-5 sm:flex-row sm:items-center sm:gap-6 lg:col-span-8">
+                <div className="em-card-soft flex min-w-0 flex-col justify-between rounded-2xl p-5 ring-1 ring-[var(--em-accent)]/40 sm:flex-row sm:items-center sm:gap-6 lg:col-span-8">
                   {principal.imagen_url && (
                     <img
                       src={principal.imagen_url}
                       alt={principal.nombre}
                       width={180}
                       height={180}
-                      className="h-40 w-full rounded-xl border border-stone-200 object-cover object-top sm:h-44 sm:w-44 sm:shrink-0"
+                      className="h-44 w-full rounded-xl border border-[var(--em-border)] object-cover object-top sm:h-44 sm:w-44 sm:shrink-0"
                     />
                   )}
                   <div className="mt-4 flex-1 sm:mt-0">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-teal-800">
-                      Recomendación Principal · {principal.codigo_anatomico || principal.tiempo_entrega}
+                    <span className="em-kicker-accent">
+                      {principal.codigo_anatomico || principal.tiempo_entrega}
                     </span>
-                    <h4 className="mt-1 text-lg font-extrabold text-slate-900">
+                    <h4 className="em-ink mt-1.5 text-lg font-bold">
                       {principal.nombre}
                     </h4>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                    <p className="em-muted mt-1.5 text-xs leading-relaxed">
                       {principal.descripcion_corta}
                     </p>
-                    <p className="mt-2.5 text-lg font-extrabold text-slate-900">
+                    <p className="em-ink mt-3 font-display text-xl font-medium">
                       {principal.precio_cop > 0
                         ? formatCOP(principal.precio_cop)
                         : "Cotización personalizada según medidas"}
@@ -397,7 +379,7 @@ export function GuidedFinder({
                         <button
                           type="button"
                           onClick={() => onScheduleMeasure(principal)}
-                          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-teal-800 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-900"
+                          className="em-btn-action inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
                         >
                           <CalendarCheck className="h-4 w-4" />
                           Agendar Toma de Medidas
@@ -406,35 +388,32 @@ export function GuidedFinder({
                         <button
                           type="button"
                           onClick={() => onAddCommercialToCart(principal)}
-                          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-bold text-white hover:bg-slate-800"
+                          className="em-btn-action inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
                         >
                           <ShoppingBag className="h-4 w-4" />
-                          Comprar con Bold
+                          Agregar al carrito
                         </button>
                       )}
                       <button
                         type="button"
                         onClick={() => onInspectProduct(principal)}
-                        className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-800 hover:bg-stone-100"
+                        className="em-btn-outline inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold"
                       >
                         <Eye className="h-3.5 w-3.5" />
-                        Ver ficha clínica
+                        Ver ficha
                       </button>
                     </div>
                   </div>
                 </div>
 
-                {/* Cierre suave + Alternativa */}
-                <div className="flex flex-col justify-between gap-4 lg:col-span-4">
+                <div className="flex min-w-0 flex-col justify-between gap-4 lg:col-span-4">
                   {alternativa && (
-                    <div className="rounded-2xl border border-stone-200 bg-white p-4">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                        Segunda opción compatible
-                      </span>
-                      <p className="mt-1 text-sm font-bold text-slate-900">
+                    <div className="em-card rounded-2xl p-4">
+                      <span className="em-kicker">Alternativa</span>
+                      <p className="em-ink mt-1.5 text-sm font-bold">
                         {alternativa.nombre}
                       </p>
-                      <p className="mt-0.5 text-xs text-slate-600">
+                      <p className="em-muted mt-0.5 text-xs">
                         {alternativa.precio_cop > 0
                           ? formatCOP(alternativa.precio_cop)
                           : "Cotización personalizada"}
@@ -442,19 +421,19 @@ export function GuidedFinder({
                       <button
                         type="button"
                         onClick={() => onInspectProduct(alternativa)}
-                        className="mt-2.5 text-xs font-bold text-teal-800 hover:underline"
+                        className="em-accent mt-2.5 text-xs font-semibold hover:underline"
                       >
                         Revisar detalles &rarr;
                       </button>
                     </div>
                   )}
 
-                  <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4">
-                    <p className="flex items-center gap-1.5 text-xs font-bold text-emerald-950">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-700" />
+                  <div className="rounded-2xl border border-emerald-500/25 bg-emerald-50/80 p-4 dark:border-emerald-400/25 dark:bg-emerald-950/45">
+                    <p className="flex items-center gap-1.5 text-xs font-bold text-emerald-950 dark:text-emerald-100">
+                      <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                       ¿Prefieres validar tu fórmula antes?
                     </p>
-                    <p className="mt-1 text-xs text-emerald-900">
+                    <p className="mt-1 text-xs leading-relaxed text-emerald-900 dark:text-emerald-200/90">
                       Envíanos foto por WhatsApp y te confirmamos la prenda exacta en minutos.
                     </p>
                     <a
@@ -463,7 +442,7 @@ export function GuidedFinder({
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-3 inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700"
+                      className="mt-3 inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-emerald-500"
                     >
                       <MessageCircle className="h-3.5 w-3.5" />
                       Validar por WhatsApp
@@ -475,6 +454,6 @@ export function GuidedFinder({
           )}
         </div>
       </div>
-    </section>
+    </div>
   );
 }

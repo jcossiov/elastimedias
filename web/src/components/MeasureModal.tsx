@@ -145,24 +145,24 @@ export function MeasureModal({ producto, onClose }: MeasureModalProps) {
     <dialog
       ref={dialogRef}
       aria-labelledby={titleId}
-      className="m-auto w-full max-w-xl rounded-2xl border border-slate-200 bg-white p-0 shadow-2xl open:block"
+      className="em-modal m-auto w-[calc(100vw-1.5rem)] max-w-xl rounded-3xl p-0 shadow-2xl open:block"
     >
-      <div className="flex items-start justify-between border-b border-slate-200 bg-slate-50 px-6 py-4">
+      <div className="em-card-soft em-divider flex items-start justify-between border-x-0 border-t-0 px-6 py-4">
         <div>
-          <span className="inline-block rounded-full bg-teal-100 px-2.5 py-0.5 text-xs font-semibold text-teal-800">
+          <span className="em-tag inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold">
             Línea Personalizada a Medida
           </span>
-          <h1 id={titleId} className="mt-1 text-lg font-bold text-slate-900">
+          <h1 id={titleId} className="em-heading mt-1.5 text-xl">
             {producto.nombre}
           </h1>
-          <p className="text-sm text-slate-600">
+          <p className="em-muted mt-0.5 text-sm">
             {producto.precio_cop > 0 ? (
               <>
                 Valor estimado:{" "}
-                <strong className="text-slate-900">{formatCOP(producto.precio_cop)}</strong>
+                <strong className="em-ink">{formatCOP(producto.precio_cop)}</strong>
               </>
             ) : (
-              <strong className="text-teal-800">Cotización personalizada según medidas</strong>
+              <strong className="em-accent">Cotización personalizada según medidas</strong>
             )}{" "}
             · Entrega: {producto.tiempo_entrega}
           </p>
@@ -171,7 +171,7 @@ export function MeasureModal({ producto, onClose }: MeasureModalProps) {
           type="button"
           onClick={() => dialogRef.current?.close()}
           aria-label="Cerrar ventana"
-          className="rounded-lg p-2 text-slate-500 hover:bg-slate-200 hover:text-slate-800"
+          className="em-muted rounded-full p-2 transition hover:bg-[var(--em-tag-bg)] hover:text-[var(--em-ink)]"
         >
           <X className="h-5 w-5" />
         </button>
@@ -180,21 +180,21 @@ export function MeasureModal({ producto, onClose }: MeasureModalProps) {
       <div className="max-h-[78vh] overflow-y-auto p-6">
         {resultado ? (
           <div className="space-y-4 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400">
               <CheckCircle2 className="h-7 w-7" />
             </div>
-            <h2 className="text-xl font-bold text-slate-900">
+            <h2 className="em-heading text-2xl">
               ¡Solicitud registrada! ({resultado.codigo_pedido})
             </h2>
-            <p className="text-sm text-slate-600">
-              Tus datos quedaron guardados de forma segura en <strong>Elastimedias</strong>. Envíanos el resumen por WhatsApp para confirmar la hora exacta de tu toma de medidas{resultado.boldUrl ? " o adelanta el 50% con Bold" : ""}.
+            <p className="em-muted text-sm leading-relaxed">
+              Tus datos quedaron guardados de forma segura en <strong className="em-ink">Elastimedias</strong>. Envíanos el resumen por WhatsApp para confirmar la hora exacta de tu toma de medidas{resultado.boldUrl ? " o adelanta el 50% con Bold" : ""}.
             </p>
             <div className="flex flex-col gap-3 pt-2">
               <a
                 href={resultado.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-700"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-500"
               >
                 Confirmar cita por WhatsApp
                 <ExternalLink className="h-4 w-4" />
@@ -202,7 +202,7 @@ export function MeasureModal({ producto, onClose }: MeasureModalProps) {
               {resultado.boldUrl && (
                 <a
                   href={resultado.boldUrl}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50"
+                  className="em-btn-outline inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
                 >
                   Pagar anticipo 50% ({formatCOP(Math.round(producto.precio_cop * 0.5))}) con Bold
                 </a>
@@ -215,60 +215,60 @@ export function MeasureModal({ producto, onClose }: MeasureModalProps) {
               <div
                 id={errorId}
                 role="alert"
-                className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+                className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-700 dark:text-red-300"
               >
                 {errorMsg}
               </div>
             )}
 
             <fieldset className="space-y-2">
-              <legend className="text-sm font-semibold text-slate-800">
+              <legend className="em-ink text-sm font-semibold">
                 ¿Dónde prefieres la toma de medidas? *
               </legend>
               <div className="grid gap-2 sm:grid-cols-3">
-                <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-300 p-3 text-sm has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50">
+                <label className="em-card-soft em-ink flex cursor-pointer items-center gap-2 rounded-xl p-3 text-sm transition has-[:checked]:ring-2 has-[:checked]:ring-[var(--em-accent)]">
                   <input
                     type="radio"
                     name="modalidad"
                     value="consultorio_comedal"
                     checked={modalidad === "consultorio_comedal"}
                     onChange={() => setModalidad("consultorio_comedal")}
-                    className="accent-teal-600"
+                    className="accent-[#1f5f73] dark:accent-[#a9cdd9]"
                   />
-                  <MapPin className="h-4 w-4 shrink-0 text-teal-700" />
+                  <MapPin className="em-accent h-4 w-4 shrink-0" />
                   <span>Ed. Comedal</span>
                 </label>
 
-                <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-300 p-3 text-sm has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50">
+                <label className="em-card-soft em-ink flex cursor-pointer items-center gap-2 rounded-xl p-3 text-sm transition has-[:checked]:ring-2 has-[:checked]:ring-[var(--em-accent)]">
                   <input
                     type="radio"
                     name="modalidad"
                     value="domicilio"
                     checked={modalidad === "domicilio"}
                     onChange={() => setModalidad("domicilio")}
-                    className="accent-teal-600"
+                    className="accent-[#1f5f73] dark:accent-[#a9cdd9]"
                   />
-                  <CalendarCheck className="h-4 w-4 shrink-0 text-teal-700" />
+                  <CalendarCheck className="em-accent h-4 w-4 shrink-0" />
                   <span>Domicilio</span>
                 </label>
 
-                <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-300 p-3 text-sm has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50">
+                <label className="em-card-soft em-ink flex cursor-pointer items-center gap-2 rounded-xl p-3 text-sm transition has-[:checked]:ring-2 has-[:checked]:ring-[var(--em-accent)]">
                   <input
                     type="radio"
                     name="modalidad"
                     value="videollamada"
                     checked={modalidad === "videollamada"}
                     onChange={() => setModalidad("videollamada")}
-                    className="accent-teal-600"
+                    className="accent-[#1f5f73] dark:accent-[#a9cdd9]"
                   />
-                  <Video className="h-4 w-4 shrink-0 text-teal-700" />
+                  <Video className="em-accent h-4 w-4 shrink-0" />
                   <span>Videollamada</span>
                 </label>
               </div>
             </fieldset>
 
             <div>
-              <label htmlFor="m-nombre" className="mb-1 block text-sm font-medium text-slate-800">
+              <label htmlFor="m-nombre" className="em-ink mb-1 block text-sm font-medium">
                 Nombre completo del paciente <span aria-hidden="true">*</span>
               </label>
               <input
@@ -279,14 +279,14 @@ export function MeasureModal({ producto, onClose }: MeasureModalProps) {
                 autoComplete="name"
                 value={nombre}
                 onChange={(e) => setNombre(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900"
+                className="em-input w-full rounded-xl px-3.5 py-2.5"
                 placeholder="Ej. María Restrepo"
               />
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="m-tel" className="mb-1 block text-sm font-medium text-slate-800">
+                <label htmlFor="m-tel" className="em-ink mb-1 block text-sm font-medium">
                   WhatsApp / Teléfono <span aria-hidden="true">*</span>
                 </label>
                 <input
@@ -298,13 +298,13 @@ export function MeasureModal({ producto, onClose }: MeasureModalProps) {
                   autoComplete="tel"
                   value={telefono}
                   onChange={(e) => setTelefono(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900"
+                  className="em-input w-full rounded-xl px-3.5 py-2.5"
                   placeholder="300 000 0000"
                 />
               </div>
 
               <div>
-                <label htmlFor="m-doc" className="mb-1 block text-sm font-medium text-slate-800">
+                <label htmlFor="m-doc" className="em-ink mb-1 block text-sm font-medium">
                   Cédula (opcional)
                 </label>
                 <input
@@ -314,7 +314,7 @@ export function MeasureModal({ producto, onClose }: MeasureModalProps) {
                   inputMode="numeric"
                   value={documento}
                   onChange={(e) => setDocumento(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900"
+                  className="em-input w-full rounded-xl px-3.5 py-2.5"
                   placeholder="Número de documento"
                 />
               </div>
@@ -322,7 +322,7 @@ export function MeasureModal({ producto, onClose }: MeasureModalProps) {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="m-email" className="mb-1 block text-sm font-medium text-slate-800">
+                <label htmlFor="m-email" className="em-ink mb-1 block text-sm font-medium">
                   Correo electrónico (opcional)
                 </label>
                 <input
@@ -335,13 +335,13 @@ export function MeasureModal({ producto, onClose }: MeasureModalProps) {
                   spellCheck={false}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900"
+                  className="em-input w-full rounded-xl px-3.5 py-2.5"
                   placeholder="correo@ejemplo.com"
                 />
               </div>
 
               <div>
-                <label htmlFor="m-seg" className="mb-1 block text-sm font-medium text-slate-800">
+                <label htmlFor="m-seg" className="em-ink mb-1 block text-sm font-medium">
                   Convenio / Tipo de paciente
                 </label>
                 <select
@@ -349,7 +349,7 @@ export function MeasureModal({ producto, onClose }: MeasureModalProps) {
                   name="segmento"
                   value={segmento}
                   onChange={(e) => setSegmento(e.target.value as SegmentoCliente)}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-slate-900"
+                  className="em-input w-full rounded-xl px-3.5 py-2.5"
                 >
                   <option value="particular">Paciente Particular</option>
                   <option value="fomag_magisterio">FOMAG / Magisterio</option>
@@ -361,7 +361,7 @@ export function MeasureModal({ producto, onClose }: MeasureModalProps) {
             </div>
 
             <div>
-              <label htmlFor="m-notas" className="mb-1 block text-sm font-medium text-slate-800">
+              <label htmlFor="m-notas" className="em-ink mb-1 block text-sm font-medium">
                 ¿Tienes fórmula médica, horario preferido o dirección para domicilio?
               </label>
               <textarea
@@ -370,22 +370,22 @@ export function MeasureModal({ producto, onClose }: MeasureModalProps) {
                 rows={2}
                 value={notas}
                 onChange={(e) => setNotas(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900"
+                className="em-input w-full rounded-xl px-3.5 py-2.5"
                 placeholder="Ej. Fórmula de cirugía vascular, prefiero horario en la mañana..."
               />
             </div>
 
-            <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+            <div className="em-card-soft flex items-start gap-3 rounded-xl p-3">
               <input
                 id="m-ley1581"
                 type="checkbox"
                 checked={consentimiento}
                 onChange={(e) => setConsentimiento(e.target.checked)}
-                className="mt-1 h-5 w-5 shrink-0 accent-teal-600"
+                className="mt-1 h-5 w-5 shrink-0 accent-[#1f5f73] dark:accent-[#a9cdd9]"
                 required
               />
-              <label htmlFor="m-ley1581" className="text-xs leading-relaxed text-slate-700">
-                Autorizo a <strong>Elastimedias Ltda.</strong> el tratamiento de mis datos personales y de contacto para agendar mi toma de medidas y confección, conforme a la <strong>Ley 1581 de 2012</strong>.
+              <label htmlFor="m-ley1581" className="em-muted text-xs leading-relaxed">
+                Autorizo a <strong className="em-ink">Elastimedias Ltda.</strong> el tratamiento de mis datos personales y de contacto para agendar mi toma de medidas y confección, conforme a la <strong className="em-ink">Ley 1581 de 2012</strong>.
               </label>
             </div>
 
@@ -393,14 +393,14 @@ export function MeasureModal({ producto, onClose }: MeasureModalProps) {
               <button
                 type="button"
                 onClick={() => dialogRef.current?.close()}
-                className="min-h-12 rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100"
+                className="em-btn-outline min-h-12 rounded-xl px-5 py-2.5 text-sm font-semibold"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="min-h-12 rounded-xl bg-teal-700 px-6 py-2.5 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-60"
+                className="em-btn-action min-h-12 rounded-xl px-6 py-2.5 text-sm font-semibold"
               >
                 {submitting ? "Registrando..." : "Registrar Cita de Medidas"}
               </button>
@@ -411,4 +411,3 @@ export function MeasureModal({ producto, onClose }: MeasureModalProps) {
     </dialog>
   );
 }
-
