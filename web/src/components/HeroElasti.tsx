@@ -33,10 +33,10 @@ const NAV = [
 ];
 
 const TAGS: { label: string; id: "vascular" | "postop" | "ortesis" }[] = [
-  { label: "Várices", id: "vascular" },
-  { label: "Postoperatorio", id: "postop" },
+  { label: "Várices e insuficiencia venosa", id: "vascular" },
+  { label: "Recuperación postquirúrgica", id: "postop" },
   { label: "Linfedema", id: "ortesis" },
-  { label: "Órtesis", id: "ortesis" },
+  { label: "Manejo de cicatrices y quemaduras", id: "ortesis" },
 ];
 
 export function HeroElasti({ cartCount, onOpenCart, onHook }: Props) {
@@ -122,7 +122,7 @@ export function HeroElasti({ cartCount, onOpenCart, onHook }: Props) {
       </header>
 
       {/* HERO — Proporciones fluidas adaptadas a MacBook, iMac y 4K */}
-      <section className="em-hero relative isolate flex min-h-[100svh] flex-col overflow-hidden pb-12 pt-[calc(5.2rem+12vw)] lg:h-[100svh] lg:min-h-[680px] lg:flex-row lg:items-center lg:pb-0 lg:pt-[19vh]">
+      <section className="em-hero relative isolate flex min-h-[100svh] flex-col overflow-hidden pb-12 pt-[calc(5.2rem+12vw)] lg:h-[100svh] lg:min-h-[680px] lg:flex-row lg:items-center lg:pb-0 lg:pt-[24vh]">
         {/* Atmósfera */}
         <div aria-hidden className="em-hero__bg absolute inset-0 -z-20" />
         {/* Halo ovalado suave detrás y debajo de las modelos */}
@@ -137,7 +137,7 @@ export function HeroElasti({ cartCount, onOpenCart, onHook }: Props) {
           aria-hidden
           className="em-wordmark font-display pointer-events-none absolute inset-x-0 top-[11vh] -z-10 select-none text-center leading-[0.84] lg:top-[13%]"
         >
-          ELASTÍMEDIAS
+          ELASTIMEDIAS
         </h2>
 
         {/* Monograma sutil de fondo */}
@@ -165,36 +165,36 @@ export function HeroElasti({ cartCount, onOpenCart, onHook }: Props) {
         />
 
         <div className="relative z-10 w-full px-6 sm:px-10 lg:px-[10vw]">
-          <div className="em-copy max-w-[29rem] lg:max-w-[clamp(28rem,33vw,42rem)]">
-            <p className="em-kicker em-rise lg:text-[clamp(0.68rem,0.75vw,0.88rem)]" style={{ animationDelay: "80ms" }}>
-              Medellín, Colombia · Alta Compresión
+          <div className="em-copy max-w-[34rem] lg:max-w-[clamp(31rem,40vw,50rem)]">
+            <p className="em-kicker em-rise lg:text-[clamp(0.66rem,0.72vw,0.84rem)]" style={{ animationDelay: "80ms" }}>
+              Medellín, Colombia
             </p>
 
-            <h1 className="em-title font-display em-rise mt-3.5 text-[2.5rem] leading-[1.07] sm:text-[3.3rem] lg:text-[clamp(3.1rem,3.9vw,5.2rem)]" style={{ animationDelay: "160ms" }}>
-              Ingeniería que <br />
-              <em className="em-accent font-normal italic">abraza</em> tu piel.
+            <h1 className="em-title font-display em-rise mt-2.5 text-[2.2rem] leading-[1.09] sm:text-[2.85rem] lg:text-[clamp(2.4rem,2.95vw,3.9rem)]" style={{ animationDelay: "160ms" }}>
+              Tecnologías en salud <br />
+              diseñadas <em className="em-accent font-normal italic">para tu anatomía</em>
             </h1>
 
-            <p className="em-lead em-rise mt-4 max-w-[23rem] text-[0.94rem] leading-relaxed lg:max-w-[clamp(23rem,26vw,34rem)] lg:text-[clamp(0.94rem,1.02vw,1.25rem)]" style={{ animationDelay: "240ms" }}>
-              Prendas de compresión graduada y fajas médicas confeccionadas sobre medidas con precisión clínica.
+            <p className="em-lead em-rise mt-3.5 max-w-[29rem] text-[0.92rem] leading-relaxed lg:max-w-[clamp(27rem,34vw,42rem)] lg:text-[clamp(0.9rem,0.96vw,1.16rem)]" style={{ animationDelay: "240ms" }}>
+              Prendas con gradiente de presión terapéutico, órtesis y fajas médicas confeccionadas sobre medida con precisión clínica.
             </p>
 
-            <ul className="em-rise mt-6 flex flex-wrap gap-2" style={{ animationDelay: "320ms" }} aria-label="Especialidades">
+            <ul className="em-rise mt-5 flex max-w-[36rem] flex-wrap gap-2 lg:max-w-[clamp(28rem,36vw,44rem)]" style={{ animationDelay: "320ms" }} aria-label="Especialidades">
               {TAGS.map((t) => (
                 <li key={t.label}>
-                  <button type="button" onClick={() => onHook(t.id)} className="em-tag rounded-full px-3.5 py-1.5 text-[0.72rem] font-medium transition lg:px-4 lg:py-1.5 lg:text-[clamp(0.72rem,0.8vw,0.92rem)]">
+                  <button type="button" onClick={() => onHook(t.id)} className="em-tag rounded-full px-3 py-1 text-[0.7rem] font-medium transition lg:px-3.5 lg:py-1 lg:text-[clamp(0.68rem,0.72vw,0.84rem)]">
                     {t.label}
                   </button>
                 </li>
               ))}
             </ul>
 
-            <div className="em-rise mt-8 flex flex-wrap items-center gap-6" style={{ animationDelay: "400ms" }}>
-              <a href="#catalogo-medida" className="em-btn-primary group inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3 text-[0.88rem] font-semibold transition lg:px-7 lg:py-3.5 lg:text-[clamp(0.88rem,0.95vw,1.1rem)]">
+            <div className="em-rise mt-6 flex flex-wrap items-center gap-6" style={{ animationDelay: "400ms" }}>
+              <a href="#catalogo-medida" className="em-btn-primary group inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3 text-[0.88rem] font-semibold transition lg:px-7 lg:py-3.5 lg:text-[clamp(0.86rem,0.92vw,1.06rem)]">
                 Explorar Catálogo
                 <ArrowRight className="h-4 w-4 -translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
               </a>
-              <a href="#como-medirte" className="em-btn-ghost text-[0.88rem] font-medium lg:text-[clamp(0.88rem,0.95vw,1.1rem)]">
+              <a href="#como-medirte" className="em-btn-ghost text-[0.88rem] font-medium lg:text-[clamp(0.86rem,0.92vw,1.06rem)]">
                 Toma de medidas
               </a>
             </div>

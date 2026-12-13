@@ -220,13 +220,13 @@ export function App() {
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <span className="em-kicker-accent">
-                  Confección Clínica a Medida
+                  Medidas con compresión graduada
                 </span>
                 <h2 className="em-heading mt-2 text-3xl sm:text-4xl">
                   Línea Personalizada <em className="em-accent font-normal italic">a Medida</em>
                 </h2>
                 <p className="em-muted mt-2 max-w-xl text-sm leading-relaxed">
-                  Prendas diseñadas y confeccionadas sobre tus medidas con gradiente real para enfermedad venosa, linfedema, cicatrización y recuperación postquirúrgica.
+                  Prendas diseñadas y confeccionadas sobre tus medidas con gradiente de presión real para apoyar, prevenir y controlar enfermedades venosas, linfedema, manejo de cicatrices y recuperación postquirúrgica.
                 </p>
               </div>
             </div>
@@ -606,7 +606,7 @@ export function App() {
                 <li className="flex items-start gap-3">
                   <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#a9cdd9]" />
                   <span>
-                    Lun–Jue: 8:00 a.m. – 5:00 p.m. · Vie: 8:00 a.m. – 3:30 p.m. · Sáb: 9:00 a.m. – 12:00 m. (solo entregas)
+                    Lun–Jue: 8:00 a.m. – 12:00 m. y 1:00 p.m. – 5:00 p.m. · Vie: 8:00 a.m. – 12:00 m. y 1:00 p.m. – 3:30 p.m. · Sáb: solo entregas, 9:00 a.m. – 12:00 p.m.
                   </span>
                 </li>
               </ul>

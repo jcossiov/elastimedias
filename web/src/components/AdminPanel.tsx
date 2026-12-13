@@ -7,6 +7,7 @@ import {
   EyeOff,
   ImagePlus,
   Link2,
+  LogOut,
   PackagePlus,
   Pencil,
   Plus,
@@ -39,6 +40,30 @@ interface AdminPanelProps {
 }
 
 type AdminTab = "pedidos" | "catalogo" | "clientes" | "banners";
+
+// Bloqueo temporal para modo demo/sandbox (sin Supabase Auth configurado).
+// Solo se almacenan digests SHA-256 con salt; nunca credenciales en texto plano.
+const DEMO_AUTH_SESSION_KEY = "elasti_admin_demo_auth";
+const DEMO_SALT = "6ad0fa67ed8bbc09723a8315581b61df";
+const DEMO_USER_HASH = "9eebae3ef78089d9c221e0bacdfb1efa54a58d6aaef7ed3d1bc3405d1113e63e";
+const DEMO_PASS_HASH = "f727a90a8000542e9d6299da05e4e701ef9e439c964bff7f22bef89c1a222c02";
+
+async function sha256Salted(value: string): Promise<string> {
+  const bytes = new TextEncoder().encode(`${DEMO_SALT}:${value}`);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+function timingSafeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i += 1) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
 
 const ESTADOS_PEDIDO: { value: EstadoPedido; label: string }[] = [
   { value: "pendiente_contacto", label: "Pendiente contacto" },
@@ -77,11 +102,16 @@ function compressImageToDataUrl(file: File, maxWidth = 900): Promise<string> {
 }
 
 export function AdminPanel({ onBackToStore, onCatalogUpdated }: AdminPanelProps) {
-  const [authenticated, setAuthenticated] = useState(!isSupabaseConfigured);
+  const [authenticated, setAuthenticated] = useState(false);
+  const [checkingSession, setCheckingSession] = useState(Boolean(supabase));
+  const [sessionEmail, setSessionEmail] = useState<string | null>(null);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState("");
+  const [authLoading, setAuthLoading] = useState(false);
+  const [failedAttempts, setFailedAttempts] = useState(0);
+  const [lockedUntil, setLockedUntil] = useState<number | null>(null);
 
   const [tab, setTab] = useState<AdminTab>("pedidos");
   const [productos, setProductos] = useState<Producto[]>([]);
@@ -112,6 +142,46 @@ export function AdminPanel({ onBackToStore, onCatalogUpdated }: AdminPanelProps)
   }
 
   useEffect(() => {
+    const client = supabase;
+    if (!client) {
+      try {
+        const hasDemoSession = sessionStorage.getItem(DEMO_AUTH_SESSION_KEY) === "1";
+        setAuthenticated(hasDemoSession);
+      } catch {
+        setAuthenticated(false);
+      }
+      setCheckingSession(false);
+      return;
+    }
+
+    let active = true;
+    client.auth.getSession().then(({ data }) => {
+      if (!active) return;
+      const user = data.session?.user ?? null;
+      setAuthenticated(Boolean(user));
+      setSessionEmail(user?.email ?? null);
+      setCheckingSession(false);
+    });
+
+    const { data: subscription } = client.auth.onAuthStateChange((_event, session) => {
+      const user = session?.user ?? null;
+      setAuthenticated(Boolean(user));
+      setSessionEmail(user?.email ?? null);
+      if (!user) {
+        setProductos([]);
+        setBanners([]);
+        setClientes([]);
+        setPedidos([]);
+      }
+    });
+
+    return () => {
+      active = false;
+      subscription.subscription.unsubscribe();
+    };
+  }, []);
+
+  useEffect(() => {
     if (authenticated) {
       loadData();
     }
@@ -125,16 +195,97 @@ export function AdminPanel({ onBackToStore, onCatalogUpdated }: AdminPanelProps)
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
     setAuthError("");
+
+    const now = Date.now();
+    if (lockedUntil && now < lockedUntil) {
+      const secs = Math.ceil((lockedUntil - now) / 1000);
+      setAuthError(`Demasiados intentos. Espera ${secs} segundos antes de volver a intentar.`);
+      return;
+    }
+
     if (!supabase) {
+      setAuthLoading(true);
+      try {
+        const [uHash, pHash] = await Promise.all([
+          sha256Salted(email.trim().toLowerCase()),
+          sha256Salted(password),
+        ]);
+        const validUser = timingSafeEqual(uHash, DEMO_USER_HASH);
+        const validPass = timingSafeEqual(pHash, DEMO_PASS_HASH);
+        if (!validUser || !validPass) {
+          const nextAttempts = failedAttempts + 1;
+          setFailedAttempts(nextAttempts);
+          if (nextAttempts >= 5) {
+            setLockedUntil(Date.now() + 30_000);
+            setFailedAttempts(0);
+            setAuthError("Demasiados intentos fallidos. Espera 30 segundos antes de reintentar.");
+          } else {
+            setAuthError("Credenciales inválidas.");
+          }
+          return;
+        }
+        try {
+          sessionStorage.setItem(DEMO_AUTH_SESSION_KEY, "1");
+        } catch {
+          // Si sessionStorage no está disponible, se mantiene solo en memoria.
+        }
+        setFailedAttempts(0);
+        setLockedUntil(null);
+        setPassword("");
+        setSessionEmail(email.trim().toLowerCase());
+        setAuthenticated(true);
+      } finally {
+        setAuthLoading(false);
+      }
+      return;
+    }
+
+    setAuthLoading(true);
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: email.trim().toLowerCase(),
+        password,
+      });
+      if (error || !data.session) {
+        const nextAttempts = failedAttempts + 1;
+        setFailedAttempts(nextAttempts);
+        if (nextAttempts >= 5) {
+          setLockedUntil(Date.now() + 30_000);
+          setFailedAttempts(0);
+          setAuthError("Demasiados intentos fallidos. Espera 30 segundos antes de reintentar.");
+        } else {
+          setAuthError("Credenciales inválidas.");
+        }
+        return;
+      }
+      setFailedAttempts(0);
+      setLockedUntil(null);
+      setPassword("");
+      setSessionEmail(data.session.user.email ?? null);
       setAuthenticated(true);
-      return;
+    } finally {
+      setAuthLoading(false);
     }
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) {
-      setAuthError("Credenciales inválidas en Supabase Auth.");
-      return;
+  }
+
+  async function handleLogout() {
+    if (supabase) {
+      await supabase.auth.signOut();
+    } else {
+      try {
+        sessionStorage.removeItem(DEMO_AUTH_SESSION_KEY);
+      } catch {
+        // Sin acción
+      }
     }
-    setAuthenticated(true);
+    setAuthenticated(false);
+    setSessionEmail(null);
+    setEmail("");
+    setPassword("");
+    setProductos([]);
+    setBanners([]);
+    setClientes([]);
+    setPedidos([]);
   }
 
   async function handleGenerateBoldLink(pedido: Pedido) {
@@ -211,6 +362,16 @@ export function AdminPanel({ onBackToStore, onCatalogUpdated }: AdminPanelProps)
     flashStatus(`Banner ${ban.activo ? "ocultado" : "publicado"}.`);
   }
 
+  if (checkingSession) {
+    return (
+      <main className="mx-auto max-w-md px-4 py-16">
+        <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600 shadow-sm">
+          Verificando sesión segura...
+        </div>
+      </main>
+    );
+  }
+
   if (!authenticated) {
     return (
       <main className="mx-auto max-w-md px-4 py-16">
@@ -218,14 +379,16 @@ export function AdminPanel({ onBackToStore, onCatalogUpdated }: AdminPanelProps)
           <div className="flex items-center gap-2 text-teal-700">
             <ShieldCheck className="h-6 w-6" />
             <span className="text-xs font-bold uppercase tracking-wider">
-              Núcleo &ldquo;El Coco&rdquo;
+              Núcleo &ldquo;El Coco&rdquo; · Acceso Protegido
             </span>
           </div>
           <h1 className="mt-2 text-2xl font-bold text-slate-900">
             Panel Administrativo Elastimedias
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Ingresa con tu cuenta de Gerencia / Recepción.
+            {isSupabaseConfigured
+              ? "Ingresa con tu cuenta autorizada (autenticación verificada en servidor)."
+              : "Modo demo protegido: ingresa con tu usuario y contraseña de prueba."}
           </p>
 
           <form onSubmit={handleLogin} className="mt-6 space-y-4">
@@ -236,12 +399,12 @@ export function AdminPanel({ onBackToStore, onCatalogUpdated }: AdminPanelProps)
             )}
             <div>
               <label htmlFor="admin-email" className="mb-1 block text-sm font-medium">
-                Correo
+                {isSupabaseConfigured ? "Correo" : "Usuario"}
               </label>
               <input
                 id="admin-email"
-                name="email"
-                type="email"
+                name={isSupabaseConfigured ? "email" : "username"}
+                type={isSupabaseConfigured ? "email" : "text"}
                 required
                 autoComplete="username"
                 autoCorrect="off"
@@ -262,6 +425,7 @@ export function AdminPanel({ onBackToStore, onCatalogUpdated }: AdminPanelProps)
                   name="password"
                   type={showPassword ? "text" : "password"}
                   required
+                  minLength={8}
                   autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -280,9 +444,10 @@ export function AdminPanel({ onBackToStore, onCatalogUpdated }: AdminPanelProps)
             </div>
             <button
               type="submit"
-              className="min-h-12 w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white hover:bg-slate-800"
+              disabled={authLoading}
+              className="min-h-12 w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              Iniciar Sesión
+              {authLoading ? "Verificando..." : "Iniciar Sesión"}
             </button>
           </form>
 
@@ -318,14 +483,29 @@ export function AdminPanel({ onBackToStore, onCatalogUpdated }: AdminPanelProps)
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={onBackToStore}
-            className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Ver Sitio Público
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {sessionEmail && (
+              <span className="hidden rounded-full bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-600 sm:inline">
+                {sessionEmail}
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-red-200 bg-white px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-50"
+            >
+              <LogOut className="h-4 w-4" />
+              Cerrar sesión
+            </button>
+            <button
+              type="button"
+              onClick={onBackToStore}
+              className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Ver Sitio Público
+            </button>
+          </div>
         </div>
 
         <nav aria-label="Secciones del panel" className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 pb-3 sm:px-6">

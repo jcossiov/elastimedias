@@ -12,7 +12,7 @@ const PANEO_CHAPTERS = [
   {
     id: "corte",
     titulo: "Corte en Lycra Powernet 82/18",
-    desc: "Tejido punto por urdimbre (82% Poliamida · 18% Elastano) que garantiza gradiente decreciente real del tobillo hacia arriba.",
+    desc: "Este tipo de tejido de malla entrelazada ofrece mayor estabilidad dimensional y resistencia al desgarro o \"corrido\" en comparación con tejidos circulares básicos, además de aportar contención firme para manejo de edema y soporte tisular.",
     imagen: "./images/catalog/faja-short-cargaderas.webp",
     icono: Scissors,
   },
@@ -71,7 +71,7 @@ export function AtelierVideoSection() {
             </h2>
           </div>
           <p className="em-muted max-w-md text-sm leading-relaxed">
-            Cada pieza se traza y confecciona sobre tus contornos anatómicos reales, nunca por tallas aproximadas.
+            En insuficiencia venosa y linfedema, las piernas tienen asimetrías o edemas localizados que una talla estándar no resuelve. Medir los contornos permite adaptar el perfil compresivo a cada extremidad.
           </p>
         </div>
 

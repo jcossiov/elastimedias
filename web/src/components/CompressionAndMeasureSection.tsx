@@ -45,7 +45,7 @@ const MEASURE_GUIDES: Record<
   }
 > = {
   AD: {
-    label: "Rodilla (AD)",
+    label: "Rodilla (MR)",
     puntos: [
       { codigo: "cB", nombre: "Tobillo", donde: "Parte más delgada encima del hueso del tobillo." },
       { codigo: "cC", nombre: "Pantorrilla", donde: "Contorno más ancho del gemelo." },
@@ -53,7 +53,7 @@ const MEASURE_GUIDES: Record<
     ],
   },
   AG: {
-    label: "Al Muslo (AG)",
+    label: "Al Muslo (MM)",
     puntos: [
       { codigo: "cB", nombre: "Tobillo", donde: "Parte más estrecha del tobillo (punto ancla de presión)." },
       { codigo: "cC", nombre: "Pantorrilla", donde: "Zona de mayor volumen muscular." },
@@ -62,7 +62,7 @@ const MEASURE_GUIDES: Record<
     ],
   },
   AT: {
-    label: "Pantalón (AT)",
+    label: "Pantalón (MP)",
     puntos: [
       { codigo: "cB / cC", nombre: "Tobillo y Pantorrilla", donde: "Márgenes inferiores del gradiente venoso." },
       { codigo: "cG", nombre: "Muslo", donde: "Contorno superior de ambas piernas." },

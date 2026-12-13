@@ -146,6 +146,9 @@ export function GuidedFinder({
             >
               Te ayudamos a elegir <em className="em-accent font-normal italic">sin adivinar</em>
             </h2>
+            <p className="em-muted mt-2 max-w-2xl text-xs leading-relaxed sm:text-sm">
+              Te guiamos para elegir la prenda adecuada. Recuerda seguir siempre la prescripción de tu médico tratante, especialmente si presentas dolor severo, cambios importantes de coloración/temperatura en el pie, heridas abiertas o problemas circulatorios arteriales.
+            </p>
           </div>
 
           <div className="flex items-center gap-3">
@@ -179,23 +182,23 @@ export function GuidedFinder({
                   [
                     {
                       id: "vascular",
-                      title: "Várices, calambres o piernas cansadas",
-                      desc: "Tratamiento venoso y linfático de miembros inferiores.",
+                      title: "Várices, pesadez o hinchazón en piernas",
+                      desc: "Terapia compresiva vascular y linfática para miembros inferiores.",
                     },
                     {
                       id: "postop",
-                      title: "Recuperación postquirúrgica / faja médica",
-                      desc: "Lipoescultura, cirugía abdominal o moldeo clínico.",
+                      title: "Recuperación postquirúrgica y fajas médicas",
+                      desc: "Soporte postoperatorio para cirugía plástica, abdominal, reconstructiva o postparto.",
                     },
                     {
                       id: "ortesis",
-                      title: "Cicatrización, quemaduras o linfedema",
-                      desc: "Guantes, manoplas, máscaras o fundas para muñón.",
+                      title: "Cicatrices, quemaduras, amputaciones o linfedema superior",
+                      desc: "Órtesis a medida: mangas, guanteletes, máscaras faciales y fundas para muñón.",
                     },
                     {
                       id: "prevencion",
-                      title: "Prevención diaria (docente, oficina, viajes)",
-                      desc: "Descanso venoso ligero para largas jornadas de pie.",
+                      title: "Prevención diaria (docentes, oficina o viajes)",
+                      desc: "Compresión suave (15-20 mmHg) para jornadas prolongadas de pie o sentado.",
                     },
                   ] as const
                 ).map((item) => (

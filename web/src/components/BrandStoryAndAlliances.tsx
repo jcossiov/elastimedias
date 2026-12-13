@@ -37,6 +37,10 @@ const ALIANZAS = [
     entidad: "EPS & Especialistas Vasculares",
     detalle: "Remisión clínica y presoterapia a medida",
   },
+  {
+    entidad: "Pacientes particulares fidelizados con Elastimedias",
+    detalle: "Acompañamiento continuo y confianza construida por más de 25 años",
+  },
 ] as const;
 
 export function BrandStoryAndAlliances() {
@@ -143,7 +147,7 @@ export function BrandStoryAndAlliances() {
             </a>
           </div>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {ALIANZAS.map((item) => (
               <div
                 key={item.entidad}

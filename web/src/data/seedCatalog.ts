@@ -36,7 +36,7 @@ export const INITIAL_PRODUCTS: Producto[] = [
     linea: "a_medida",
     categoria: "medias_compresion",
     compresion: "Media (20-30 mmHg) / Alta (30-40 mmHg)",
-    codigo_anatomico: "AD · Bajo rodilla",
+    codigo_anatomico: "MR · Bajo rodilla",
     etapa_uso: "Vascular & Venosa",
     material: "Lycra Powernet (82% Poliamida · 18% Elastano) · Puntera abierta",
     descripcion_corta:
@@ -59,7 +59,7 @@ export const INITIAL_PRODUCTS: Producto[] = [
     linea: "a_medida",
     categoria: "medias_compresion",
     compresion: "Media (20-30 mmHg) / Alta (30-40 mmHg)",
-    codigo_anatomico: "AG · Al muslo",
+    codigo_anatomico: "MM · Al muslo",
     etapa_uso: "Vascular & Venosa",
     material: "Lycra Powernet con banda y sujeción tipo liguero",
     descripcion_corta:
@@ -81,7 +81,7 @@ export const INITIAL_PRODUCTS: Producto[] = [
     linea: "a_medida",
     categoria: "medias_compresion",
     compresion: "Media (20-30 mmHg) / Alta (30-40 mmHg)",
-    codigo_anatomico: "AT · Pantalón Mujer",
+    codigo_anatomico: "MP · Pantalón Mujer",
     etapa_uso: "Vascular & Venosa",
     material: "Lycra Powernet · Puntera abierta · Zona perineal abierta o cerrada",
     descripcion_corta:
@@ -104,7 +104,7 @@ export const INITIAL_PRODUCTS: Producto[] = [
     linea: "a_medida",
     categoria: "medias_compresion",
     compresion: "Media (20-30 mmHg) / Alta (30-40 mmHg)",
-    codigo_anatomico: "AT · Pantalón Hombre",
+    codigo_anatomico: "MP · Pantalón Hombre",
     etapa_uso: "Vascular & Venosa",
     material: "Lycra Powernet · Puntera abierta · Abertura perineal anatómica",
     descripcion_corta:
@@ -127,7 +127,7 @@ export const INITIAL_PRODUCTS: Producto[] = [
     linea: "a_medida",
     categoria: "medias_compresion",
     compresion: "Media (20-30 mmHg) / Alta (30-40 mmHg)",
-    codigo_anatomico: "AT-U · Unilateral",
+    codigo_anatomico: "MPI · Unilateral",
     etapa_uso: "Vascular & Linfedema",
     material: "Lycra Powernet · Puntera abierta · Zona perineal abierta o cerrada",
     descripcion_corta:
@@ -150,7 +150,7 @@ export const INITIAL_PRODUCTS: Producto[] = [
     linea: "a_medida",
     categoria: "medias_compresion",
     compresion: "Media (20-30 mmHg) / Alta (30-40 mmHg)",
-    codigo_anatomico: "AG-C · Monopierna cinturón",
+    codigo_anatomico: "MII · Monopierna cinturón",
     etapa_uso: "Vascular & Linfedema",
     material: "Lycra Powernet con cinturón en la misma tela y ajuste en velcro",
     descripcion_corta:
@@ -172,7 +172,7 @@ export const INITIAL_PRODUCTS: Producto[] = [
     linea: "a_medida",
     categoria: "fajas",
     compresion: "Doble función · Vascular + Postquirúrgica",
-    codigo_anatomico: "Post-Op + AT",
+    codigo_anatomico: "MPF · Estilo faja",
     etapa_uso: "Postquirúrgica & Vascular",
     material: "Lycra Powernet con refuerzo abdominal · Sin broches ni cierres",
     descripcion_corta:
@@ -195,7 +195,7 @@ export const INITIAL_PRODUCTS: Producto[] = [
     linea: "a_medida",
     categoria: "fajas",
     compresion: "Postquirúrgica Tiro Alto",
-    codigo_anatomico: "Post-Op Etapa 1–2",
+    codigo_anatomico: "BP · Bermuda faja",
     etapa_uso: "Postquirúrgica",
     material: "Lycra Powernet médica · Cargaderas ajustables · Sin marcas agresivas",
     descripcion_corta:
@@ -218,7 +218,7 @@ export const INITIAL_PRODUCTS: Producto[] = [
     linea: "a_medida",
     categoria: "ortesis",
     compresion: "Presoterapia Miembro Superior",
-    codigo_anatomico: "Órtesis Brazo",
+    codigo_anatomico: "MLD · Manopla larga",
     etapa_uso: "Presoterapia & Cicatrización",
     material: "Tejido elástico médico de alta recuperación con elástico en hombro",
     descripcion_corta:
@@ -240,7 +240,7 @@ export const INITIAL_PRODUCTS: Producto[] = [
     linea: "a_medida",
     categoria: "ortesis",
     compresion: "Presoterapia Miembro Superior",
-    codigo_anatomico: "Órtesis Brazo",
+    codigo_anatomico: "BLI · Brazalete largo",
     etapa_uso: "Presoterapia & Cicatrización",
     material: "Tejido elástico médico transpirable",
     descripcion_corta:
@@ -262,7 +262,7 @@ export const INITIAL_PRODUCTS: Producto[] = [
     linea: "a_medida",
     categoria: "ortesis",
     compresion: "Presoterapia Mano",
-    codigo_anatomico: "Órtesis Mano",
+    codigo_anatomico: "GCD · Guante corto",
     etapa_uso: "Presoterapia & Cicatrización",
     material: "Lycra Powernet terapéutica de contención fina",
     descripcion_corta:
@@ -284,7 +284,7 @@ export const INITIAL_PRODUCTS: Producto[] = [
     linea: "a_medida",
     categoria: "ortesis",
     compresion: "Presoterapia Mano + Antebrazo",
-    codigo_anatomico: "Órtesis Mano/Brazo",
+    codigo_anatomico: "GLI · Guante largo",
     etapa_uso: "Presoterapia & Cicatrización",
     material: "Lycra Powernet médica hipoalergénica",
     descripcion_corta:
@@ -307,7 +307,7 @@ export const INITIAL_PRODUCTS: Producto[] = [
     linea: "a_medida",
     categoria: "ortesis",
     compresion: "Presoterapia Facial / Craneal",
-    codigo_anatomico: "Órtesis Facial",
+    codigo_anatomico: "MA · Máscara",
     etapa_uso: "Presoterapia & Cicatrización",
     material: "Tejido médico compresivo con velcro posterior graduable",
     descripcion_corta:
@@ -329,7 +329,7 @@ export const INITIAL_PRODUCTS: Producto[] = [
     linea: "a_medida",
     categoria: "ortesis",
     compresion: "Presoterapia Moldeadora",
-    codigo_anatomico: "Órtesis Amputación",
+    codigo_anatomico: "ÑMI / ÑBI · Funda muñón",
     etapa_uso: "Rehabilitación & Prótesis",
     material: "Lycra Powernet de alta contención con banda en cintura",
     descripcion_corta:
